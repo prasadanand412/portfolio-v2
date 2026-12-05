@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Prasad Anand — AI / ML Engineer</title>
+<meta name="description" content="Prasad Anand — AI/ML engineer in Pune. Applied NLP, RAG and document intelligence, with an interactive oil-spill drift model from the OilTrace project." />
+<meta property="og:title" content="Prasad Anand — AI / ML Engineer" />
+<meta property="og:description" content="Applied NLP, RAG and document intelligence, plus an interactive oil-spill drift model." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" sizes="192x192" href="/logo-192.png" />
+<link rel="preload" href="/static/fonts/jetbrains-mono-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link href="./style.css" rel="stylesheet" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#work"><span class="brand-mark"></span> prasad<span class="dim">.anand</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#work" class="active">work</a>
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <a class="top-cta" href="#projects">selected work <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO / OILTRACE MODEL ============ -->
+  <section class="hero" id="work" aria-labelledby="hero-title">
+    <canvas id="stage" aria-label="Interactive satellite-style ocean showing an oil spill and backtraced source. Drag to orbit, scroll to zoom."></canvas>
+    <div class="scene-vignette" aria-hidden="true"></div>
+
+    <div class="hero-label label-spill" id="spill-label" aria-hidden="true">
+      <span class="label-dot"></span> detected spill <b>iou 0.84</b>
+    </div>
+    <div class="hero-label label-source" id="source-label" aria-hidden="true">
+      <span class="label-ring"></span> predicted source
+    </div>
+    <div class="inspect-note" id="inspect" role="status">
+      Detected slick in Sentinel-1 SAR imagery. Particles follow the modelled drift field.
+    </div>
+
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">AI / ML engineer · Pune, India</p>
+        <h1 id="hero-title">Prasad<br /><em>Anand</em>.</h1>
+        <p class="hero-lede">
+          I build NLP, retrieval and document-intelligence systems — and sometimes models that
+          find oil spills in satellite imagery.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">selected work <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="/prasad-anand-resume.pdf" target="_blank" rel="noopener">résumé <span aria-hidden="true">↗</span></a>
+          <a class="btn quiet" href="#contact">get in touch</a>
+        </div>
+      </div>
+
+      <div class="model-panel" aria-label="Oil spill drift controls">
+        <div class="panel-head">
+          <div>
+            <span class="panel-tag">INTERACTIVE MODEL</span>
+            <h2>OilTrace · drift &amp; backtrace</h2>
+          </div>
+          <span class="panel-live"><i></i> live</span>
+        </div>
+        <p class="panel-note">
+          A simplified drift model: adjust the environmental inputs and watch the slick move.
+          The dashed line traces it back to the estimated release point.
+        </p>
+
+        <div class="presets" role="group" aria-label="Scenario presets">
+          <button data-preset="calm" class="active" type="button">Calm seas</button>
+          <button data-preset="monsoon" type="button">Monsoon</button>
+          <button data-preset="tidal" type="button">Strong tide</button>
+        </div>
+
+        <div class="controls">
+          <label>
+            <span>Wind direction <b id="wind-dir-val">38°</b></span>
+            <input id="wind-dir" type="range" min="0" max="359" value="38" />
+          </label>
+          <label>
+            <span>Wind speed <b id="wind-speed-val">12 kn</b></span>
+            <input id="wind-speed" type="range" min="0" max="25" value="12" />
+          </label>
+          <label>
+            <span>Surface current <b id="current-speed-val">8 kn</b></span>
+            <input id="current-speed" type="range" min="0" max="20" value="8" />
+          </label>
+          <label>
+            <span>Tide phase <b id="tide-phase-val">25°</b></span>
+            <input id="tide-phase" type="range" min="0" max="359" value="25" />
+          </label>
+          <label>
+            <span>Sea-surface temp <b id="sst-val">26 °C</b></span>
+            <input id="sst" type="range" min="18" max="34" value="26" />
+          </label>
+        </div>
+
+        <div class="panel-foot">
+          <div><span>Estimated origin</span><b id="source-coord">—</b></div>
+          <div><span>Scene</span><b>Sentinel-1 · SAR</b></div>
+        </div>
+        <p class="disclaimer">Illustrative model for a portfolio — not an operational spill trajectory product.</p>
+      </div>
+    </div>
+
+    <div class="wrap hero-bottom">
+      <div class="scene-hint">Drag to orbit · scroll to zoom · click the spill</div>
+      <div class="scene-status"><span>18.51° N · 73.85° E</span><span id="v6-commit-hero">—</span></div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">01 / about</span>
+        <h2 class="section-title" id="about-title">A short <i>readme</i>.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="prose reveal">
+          <p class="lead">I work where applied machine learning meets the unglamorous plumbing that makes it useful.</p>
+          <p>These days that means transformer-based NLP — zero-shot document classification with NLI models, retrieval pipelines, and the evaluation harnesses that tell you whether any of it actually works. Previously: feature-extraction pipelines, dashboards and a lot of SQL.</p>
+          <p>Python is where I think. C++ is where I measure. I care about the part after the demo — schemas, deployments, and whether the thing is still correct on a Tuesday morning.</p>
+        </div>
+        <div class="fact-list reveal">
+          <div><span>Current</span><b>ML intern @ Cubeage Technologies</b></div>
+          <div><span>Focus</span><b>NLP · RAG · document AI</b></div>
+          <div><span>Open to</span><b>Remote collaboration · research</b></div>
+          <div><span>Based in</span><b>Pune, Maharashtra, India</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">02 / toolkit</span>
+        <h2 class="section-title" id="skills-title">Working <i>toolkit</i>.</h2>
+      </div>
+      <div class="tiers">
+        <div class="tier reveal"><div class="tier-label">01 · Daily driver</div><div class="chips"><span>Python</span><span>C / C++</span><span>NumPy</span><span>PostgreSQL</span><span>Git</span><span>Linux</span></div></div>
+        <div class="tier reveal"><div class="tier-label">02 · Comfortable</div><div class="chips"><span>NLP · spaCy · Transformers</span><span>PyTorch</span><span>scikit-learn</span><span>JavaScript</span><span>React</span><span>Supabase</span></div></div>
+        <div class="tier reveal"><div class="tier-label">03 · Exploring</div><div class="chips"><span>RAG · vector search</span><span>Ollama · Qwen 2.5</span><span>Gemini API</span><span>Docker</span><span>FastAPI</span><span>Rust</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">03 / experience</span>
+        <h2 class="section-title" id="experience-title">Where I've <i>shipped</i>.</h2>
+      </div>
+      <div class="timeline">
+        <article class="job reveal">
+          <div class="job-date">Jun 2026 — present</div>
+          <div class="job-body"><h3>ML Intern</h3><p class="org">Cubeage Technologies Pvt. Ltd.</p><p>Building NLP and RAG systems. Currently a document analyzer and classifier on bart-large-mnli using zero-shot inference to label document types without task-specific training data.</p></div>
+        </article>
+        <article class="job reveal">
+          <div class="job-date">Jan — Feb 2026</div>
+          <div class="job-body"><h3>Software Intern, AI/ML</h3><p class="org">Tantrata Digital Solutions Pvt. Ltd.</p><p>Feature-extraction pipelines, model evaluation harnesses and internal Python tooling for AI/ML workflows.</p></div>
+        </article>
+        <article class="job reveal">
+          <div class="job-date">Jun — Jul 2025</div>
+          <div class="job-body"><h3>Data Intern</h3><p class="org">Greenfinch Digital Business Solutions Pvt. Ltd.</p><p>Digital-transformation projects: data cleaning, business-process modelling and prototype dashboards.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">04 / selected work</span>
+        <h2 class="section-title" id="projects-title">Selected <i>work</i>.</h2>
+      </div>
+      <div class="projects">
+        <article class="project feature reveal">
+          <div class="project-top"><span>01 · OilTrace</span><span class="state">In development</span></div>
+          <h3>OilTrace — spill origin tracer</h3>
+          <p>Feed it a satellite image and it finds the spill, then backtraces the drift to its likely source using wind, current, tide and sea-surface temperature. The interactive model above is a simplified illustration of that problem.</p>
+          <div class="project-foot"><span>PyTorch · CUDA · SAR imagery</span><a href="https://github.com/prasadanand412/oiltrace" target="_blank" rel="noopener">github ↗</a></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-top"><span>02 · DocuSense</span><span class="state">Shipped</span></div>
+          <h3>DocuSense — document extractor</h3>
+          <p>Long-form documents to structured terms, clauses and risks using local LLMs (Qwen 2.5 via Ollama) with a Gemini fallback.</p>
+          <div class="project-foot"><span>Python · Qwen 2.5 · Gemini</span><a href="https://github.com/prasadanand412/DocuSense-document-extractor" target="_blank" rel="noopener">github ↗</a></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-top"><span>03 · WellnessPlus</span><span class="state live">Live</span></div>
+          <h3>WellnessPlus — health tracker</h3>
+          <p>Health signals over time plus symptom-based prediction. React front end with Supabase auth and row-level-secure persistence.</p>
+          <div class="project-foot"><span>React · Supabase</span><a href="https://wellnesspluss.vercel.app/" target="_blank" rel="noopener">live ↗</a></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-top"><span>04 · Blood Bank</span><span class="state">Shipped</span></div>
+          <h3>Blood Bank Management</h3>
+          <p>Donor registry, inventory tracking and request routing across hospital records, with a focus on schema correctness and transactional integrity.</p>
+          <div class="project-foot"><span>Python · SQL</span><a href="https://github.com/prasadanand412/blood-bank-management-system" target="_blank" rel="noopener">github ↗</a></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-top"><span>05 · Classifier</span><span class="state">In development</span></div>
+          <h3>Zero-Shot Document Classifier</h3>
+          <p>NLI entailment turns candidate labels into hypotheses, so adding a document type means editing a label set rather than retraining.</p>
+          <div class="project-foot"><span>bart-large-mnli · Transformers</span><span class="muted">internal · cubeage</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">05 / contact</span>
+        <h2 class="section-title" id="contact-title">Open a <i>connection</i>.</h2>
+      </div>
+      <div class="contact-grid">
+        <p class="contact-note reveal">Available for remote collaborations and internships. I read every message.</p>
+        <div class="contact-list reveal">
+          <a href="mailto:prasadanand412@gmail.com"><span>Email</span><b>prasadanand412@gmail.com</b><i>↗</i></a>
+          <a href="https://www.linkedin.com/in/prasad-anand/" target="_blank" rel="noopener"><span>LinkedIn</span><b>/in/prasad-anand</b><i>↗</i></a>
+          <a href="https://github.com/prasadanand412" target="_blank" rel="noopener"><span>GitHub</span><b>/prasadanand412</b><i>↗</i></a>
+          <a href="https://leetcode.com/u/Prasad_Anand/" target="_blank" rel="noopener"><span>LeetCode</span><b>/u/Prasad_Anand</b><i>↗</i></a>
+          <a href="https://codeforces.com/profile/AArray" target="_blank" rel="noopener"><span>Codeforces</span><b>/AArray</b><i>↗</i></a>
+          <a href="/prasad-anand-resume.pdf" target="_blank" rel="noopener"><span>Résumé</span><b>Download PDF</b><i>↓</i></a>
+        </div>
+        <div class="contact-meta reveal"><span id="v6-clock">--:--:-- IST</span><span>last commit: <b id="v6-commit">—</b></span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>© 2026 Prasad Anand</div>
+    <div>Built with three.js · Sentinel-1 inspired</div>
+    <div class="foot-links"><a href="#work">↑ top</a><a href="/v5/">earlier experiment</a></div>
+  </div>
+</footer>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

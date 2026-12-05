@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>INK — Prasad Anand</title>
+<meta name="description" content="A kinetic typography field: an interactive three.js portrait of Prasad Anand's work in AI/ML, NLP and RAG systems." />
+<meta property="og:title" content="INK — Prasad Anand" />
+<meta property="og:description" content="A kinetic typography field — an interactive three.js portrait." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" sizes="192x192" href="/logo-192.png" />
+<link rel="preload" href="/static/fonts/jetbrains-mono-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link href="./style.css" rel="stylesheet" />
+</head>
+<body>
+
+<canvas id="stage" aria-label="Interactive particle typography. Scroll to change sections, move the pointer to disturb the ink."></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="reticle" id="reticle" aria-hidden="true"></div>
+
+<div class="frame">
+  <header class="top">
+    <a class="brand" href="/v1/" aria-label="Back to version 1">P. ANAND <span>/ field notes</span></a>
+    <div class="topic">INK <i></i> A KINETIC INDEX <i></i> 2026</div>
+    <div class="tools">
+      <button class="mode" id="mode-btn" type="button" aria-label="Invert palette">NIGHT ◐</button>
+      <span class="counter" id="counter">00 / 06</span>
+    </div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Sections"></nav>
+
+  <section class="panel" id="panel" role="region" aria-live="polite" aria-label="Section content">
+    <div class="kicker" id="kicker"></div>
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+    <div class="body" id="body"></div>
+  </section>
+
+  <div class="facts" id="facts" aria-hidden="true"></div>
+
+  <footer class="progress">
+    <span class="progress-line" aria-hidden="true"></span>
+    <div class="ticks" id="ticks" aria-label="Jump to section"></div>
+    <div class="hint">SCROLL TO TURN THE PAGE · CLICK TO DISTURB THE INK · ← → TO NAVIGATE</div>
+  </footer>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

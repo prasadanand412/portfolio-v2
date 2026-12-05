@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Prasad Anand — ATLAS / ASCII Art Portfolio</title>
+<meta name="description" content="ATLAS: five generative ASCII artworks in three.js telling the story of OilTrace, plus Prasad Anand's AI/ML portfolio." />
+<meta property="og:title" content="Prasad Anand — ATLAS" />
+<meta property="og:description" content="Five generative ASCII artworks in three.js." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" sizes="192x192" href="/logo-192.png" />
+<link rel="preload" href="/static/fonts/jetbrains-mono-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link href="./style.css" rel="stylesheet" />
+</head>
+<body>
+
+<div class="crt" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#work"><span class="mark">◈</span> prasad<span class="dim">.anand</span><span class="tag">/ atlas</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#work" class="active">atlas</a>
+      <a href="#gallery-section">plates</a>
+      <a href="#about">about</a>
+      <a href="#skills">toolkit</a>
+      <a href="#experience">log</a>
+      <a href="#projects">work</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="top-right"><span id="v8-clock">--:--:-- IST</span><span class="dot"></span></div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO / LIVE ARTWORK ============ -->
+  <section class="hero" id="work" aria-labelledby="hero-title">
+    <canvas id="stage" aria-label="Five interactive generative ASCII artworks. Use the plate list to switch, click the canvas for the next plate."></canvas>
+
+    <div class="hero-label label-spill" id="spill-label" aria-hidden="true"><i></i> DETECTED SLICK · IOU 0.84</div>
+    <div class="hero-label label-source" id="source-label" aria-hidden="true"><i></i> EST. SOURCE</div>
+
+    <div class="wrap hero-inner">
+      <div class="hero-intro">
+        <pre class="hero-art" id="hero-art" aria-hidden="true"></pre>
+        <p class="eyebrow">A GENERATIVE ASCII ATLAS · 2026</p>
+        <h1 id="hero-title">Art made<br />of <em>signals</em>.</h1>
+        <p class="lede">Five living artworks built from characters — the story of a satellite image, an oil spill, and the long road back to where it began.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#gallery-section">all plates <span>↗</span></a>
+          <a class="btn" href="/prasad-anand-resume.pdf" target="_blank" rel="noopener">résumé <span>↗</span></a>
+          <a class="btn quiet" href="#contact">say hello</a>
+        </div>
+      </div>
+
+      <aside class="plate-side">
+        <nav class="plate-rail" id="plate-rail" aria-label="Artwork plates"></nav>
+
+        <div class="plate-card" id="plate-card">
+          <div class="plate-no" id="plate-no"></div>
+          <h2 id="plate-name"></h2>
+          <p id="plate-caption"></p>
+          <div class="plate-note" id="plate-note"></div>
+        </div>
+
+        <div class="controls-card" aria-label="Drift model controls">
+          <div class="controls-head"><span>DRIFT MODEL :: INPUTS</span><span class="live">● LIVE</span></div>
+          <div class="presets" role="group" aria-label="Scenario presets">
+            <button data-preset="calm" class="active" type="button">CALM</button>
+            <button data-preset="monsoon" type="button">MONSOON</button>
+            <button data-preset="tidal" type="button">TIDAL</button>
+          </div>
+          <div class="controls">
+            <label><span>WIND DIR <b id="wind-dir-val">38°</b></span><input id="wind-dir" type="range" min="0" max="359" value="38" /></label>
+            <label><span>WIND SPEED <b id="wind-speed-val">12 kn</b></span><input id="wind-speed" type="range" min="0" max="25" value="12" /></label>
+            <label><span>CURRENT <b id="current-speed-val">8 kn</b></span><input id="current-speed" type="range" min="0" max="20" value="8" /></label>
+            <label><span>TIDE <b id="tide-phase-val">25°</b></span><input id="tide-phase" type="range" min="0" max="359" value="25" /></label>
+            <label><span>SST <b id="sst-val">26°C</b></span><input id="sst" type="range" min="18" max="34" value="26" /></label>
+          </div>
+          <div class="controls-foot"><span>EST. ORIGIN</span><b id="source-coord">—</b></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="hero-foot">
+      <span>← → OR CLICK TO CHANGE PLATE · DRAG THE FIELD · 5 ARTWORKS</span>
+      <span id="v8-commit">—</span>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery-section" id="gallery-section" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="section-head reveal"><span>01 / GALLERY</span><h2 id="gallery-title">The <i>plates</i>.</h2></div>
+      <p class="section-intro reveal">Five studies in character and motion. Each plate above is drawn live in three.js; these are its printed counterparts, generated from the same sequences.</p>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head reveal"><span>02 / ABOUT</span><h2 id="about-title">A short <i>readme</i>.</h2></div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="lead">I work where applied machine learning meets the unglamorous plumbing that makes it useful.</p>
+          <p>Transformer-based NLP, zero-shot document classification with NLI models, retrieval pipelines, and the evaluation harnesses that tell you whether any of it actually works. Python is where I think; C++ is where I measure.</p>
+          <p>I care about the part after the demo — schemas, deployments, and whether the thing is still correct on a Tuesday morning.</p>
+        </div>
+        <div class="facts" id="facts"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-head reveal"><span>03 / TOOLKIT</span><h2 id="skills-title">Working <i>toolkit</i>.</h2></div>
+      <div class="skill-list" id="skills-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section" id="experience" aria-labelledby="xp-title">
+    <div class="wrap">
+      <div class="section-head reveal"><span>04 / LOG</span><h2 id="xp-title">Where I've <i>shipped</i>.</h2></div>
+      <div class="xp-list" id="xp-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section" id="projects" aria-labelledby="proj-title">
+    <div class="wrap">
+      <div class="section-head reveal"><span>05 / WORK</span><h2 id="proj-title">Selected <i>work</i>.</h2></div>
+      <div class="project-list" id="project-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head reveal"><span>06 / CONTACT</span><h2 id="contact-title">Open a <i>connection</i>.</h2></div>
+      <div class="contact-grid">
+        <p class="lead reveal">Available for remote collaborations and internships. I read every message.</p>
+        <div class="contact-list" id="contact-list"></div>
+      </div>
+      <div class="contact-meta"><span id="v8-clock-bottom">—</span><span>last commit: <b id="v8-commit-bottom">—</b></span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Prasad Anand · characters, light and a little physics</span>
+    <div><a href="#work">↑ top</a><a href="/v7/">previous version</a></div>
+  </div>
+</footer>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

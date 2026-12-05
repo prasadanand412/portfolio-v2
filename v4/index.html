@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-mode="lab">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>VECTOR — A RAG Portfolio / Prasad Anand</title>
+<meta name="description" content="An interactive retrieval-augmented generation pipeline: ask a question and watch embeddings, vector search and reranking produce a grounded answer about Prasad Anand's AI/ML work." />
+<meta property="og:title" content="VECTOR — A RAG Portfolio" />
+<meta property="og:description" content="Ask a question, watch retrieval, read the grounded answer." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" sizes="192x192" href="/logo-192.png" />
+<link rel="preload" href="/static/fonts/jetbrains-mono-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link href="./style.css" rel="stylesheet" />
+</head>
+<body>
+
+<canvas id="stage" aria-label="Interactive 3D retrieval pipeline: query, vector search, reranking and generation."></canvas>
+<div class="ambient" aria-hidden="true"></div>
+<div class="labels" id="station-labels" aria-hidden="true"></div>
+
+<div class="console">
+  <header class="top">
+    <a class="brand" href="/v3/" aria-label="Back to version 3">P. ANAND <span>/ vector</span></a>
+    <div class="topic">RAG PIPELINE <i></i> LIVE INFERENCE <i></i> 2026</div>
+    <div class="tools">
+      <span class="clock" id="clock">--:--:-- IST</span>
+      <button class="tool" id="replay" type="button">REPLAY ↻</button>
+    </div>
+  </header>
+
+  <aside class="query-panel">
+    <div class="mini">// CHOOSE A QUERY</div>
+    <div class="query-text" id="query-text"></div>
+    <div class="query-list" id="query-list"></div>
+    <div class="log" id="log" aria-live="polite"></div>
+  </aside>
+
+  <section class="answer" id="answer" role="region" aria-live="polite" aria-label="Grounded answer">
+    <div class="answer-kicker" id="answer-kicker"></div>
+    <h1 id="answer-title"></h1>
+    <p class="answer-lead" id="answer-lead"></p>
+    <div class="answer-body" id="answer-body"></div>
+  </section>
+
+  <footer class="pipeline">
+    <div class="step"><span>01</span><b>QUERY</b></div>
+    <div class="step"><span>02</span><b>RETRIEVE</b></div>
+    <div class="step"><span>03</span><b>RERANK</b></div>
+    <div class="step"><span>04</span><b>GENERATE</b></div>
+    <div class="hint">CLICK A QUERY · DRAG TO ORBIT · SCROLL TO ZOOM · 1–5 / ← → TO SWITCH · R TO REPLAY</div>
+  </footer>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

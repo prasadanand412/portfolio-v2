@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+const html = readFileSync(new URL('../v1/index.html', import.meta.url), 'utf8')
 const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1])
 
 if (inline.length !== 1) {

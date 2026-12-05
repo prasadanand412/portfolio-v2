@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<title>Prasad Anand — Desktop</title>
+<meta name="description" content="An interactive desktop portfolio — open an app to read about the work." />
+<meta property="og:title" content="Prasad Anand — AI / ML Engineer" />
+<meta property="og:description" content="An interactive desktop portfolio." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon-block.png" />
+<link href="./style.css" rel="stylesheet" />
+</head>
+<body>
+<div class="desktop" id="desktop">
+  <div class="wallpaper" aria-hidden="true"></div>
+
+  <header class="menubar">
+    <div class="menu-left">
+      <button class="apple" id="apple-btn" type="button" aria-label="Open launchpad">◆</button>
+      <span class="menu-name">Prasad Anand</span>
+      <button class="menu-item" data-menu="about" type="button">About</button>
+      <button class="menu-item" data-menu="work" type="button">Work</button>
+      <button class="menu-item" data-menu="contact" type="button">Contact</button>
+    </div>
+    <div class="menu-right">
+      <span class="menu-status">PUNE · IN</span>
+      <button class="menu-btn" id="theme-toggle" type="button" aria-label="Toggle theme">☀</button>
+      <button class="menu-btn" id="launch-btn" type="button" aria-label="Open launchpad">▦</button>
+      <span class="clock" id="clock">--:-- IST</span>
+    </div>
+  </header>
+
+  <div class="desktop-icons" id="desktop-icons" aria-label="Desktop applications"></div>
+  <div class="window-layer" id="window-layer"></div>
+
+  <div class="launchpad" id="launchpad" hidden>
+    <div class="launchpad-inner">
+      <h2>All Applications</h2>
+      <div class="launchpad-grid" id="launchpad-grid"></div>
+      <p>Press ESC to close</p>
+    </div>
+  </div>
+
+  <div class="dock-wrap">
+    <div class="dock" id="dock" aria-label="Dock"></div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
