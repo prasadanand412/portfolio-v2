@@ -3,11 +3,936 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta http-equiv="refresh" content="0; url=/v40/" />
-<title>Prasad Anand — Desktop</title>
-<meta name="description" content="Prasad Anand — an interactive desktop portfolio." />
+<meta name="color-scheme" content="dark light" />
+<script>(function(){
+  /* Resolve the theme before first paint: an explicit choice wins, else follow the OS.
+     Must stay inline and blocking - moving it into app.js reintroduces the flash.
+     vercel.json pins a CSP sha256 of this block; run `npm run csp-hash` after editing. */
+  var t = 'dark';
+  try {
+    var saved = localStorage.getItem('theme');
+    t = (saved === 'light' || saved === 'dark')
+      ? saved
+      : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  } catch (e) { /* private mode / storage disabled - fall through to dark */ }
+  document.documentElement.dataset.theme = t;
+})();</script>
+<title>Prasad Anand — AI/ML Engineer</title>
+<meta name="description" content="Prasad Anand — computer engineering student and AI/ML intern in Pune, IN. Applied machine learning, NLP systems, and pragmatic backend engineering." />
+<meta property="og:title" content="Prasad Anand — AI/ML Engineer" />
+<meta property="og:description" content="Computer engineering student and AI/ML intern in Pune, IN. Applied machine learning, NLP systems, and pragmatic backend engineering." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="/logo-500.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/logo-192.png" />
+<link rel="icon" type="image/png" sizes="500x500" href="/logo-500.png" />
+<link rel="apple-touch-icon" sizes="192x192" href="/logo-192.png" />
+<link rel="preload" href="/static/fonts/jetbrains-mono-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/static/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link href="/static/style.css" rel="stylesheet" />
 </head>
-<body style="font-family:Georgia,serif;background:#f7f4ed;color:#23201c;padding:40px">
-  <p>Redirecting to <a href="/v40/" style="color:#a8431f">v40 — desktop OS features</a> ...</p>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>prasad_anand</span>
+      <small>&middot; v2.026</small>
+    </div>
+    <nav class="nav" aria-label="Primary">
+      <a href="#work" class="on">work</a>
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="top-right">
+      <span class="status"><span class="pulse" aria-hidden="true"></span> available &middot; IST</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">&mdash; light</button>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="work" aria-label="Introduction">
+  <div class="wrap">
+
+    <p class="hero-meta">
+      <span>portfolio / 2026</span>
+      <span>pune, IN</span>
+      <span>lat 18.51&deg;N &middot; lon 73.85&deg;E</span>
+    </p>
+
+    <div class="hero-grid">
+      <div>
+        <h1 class="hero-title">
+          Prasad <span class="accent">Anand</span>.
+        </h1>
+        <p class="hero-role">
+          <span class="k">ML Intern @ Cubeage Technologies Pvt. Ltd.</span> &mdash; building
+          <span class="k">NLP and RAG systems</span>, currently a zero-shot document analyzer
+          and classifier on <span class="k">bart-large-mnli</span>. Also developing
+          <span class="k">OilTrace</span>, a satellite-based spill origin tracer that detects oil spills
+          in SAR imagery and backtraces drift to the source using wind, current, tide and
+          sea-surface temperature. Previously ML intern @ Tantrata Digital.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn primary">view projects <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="/prasad-anand-resume.pdf" class="btn" target="_blank" rel="noopener">view resume <span class="arrow" aria-hidden="true">&#8599;</span></a>
+          <a href="#contact" class="btn">get in touch</a>
+        </div>
+      </div>
+
+      <!-- Notebook cell block -->
+      <div class="notebook" role="img" aria-label="Notebook cell demonstrating Prasad's engineer bio, a training loss curve, and a live command prompt">
+        <div class="cell md">
+            <div class="cell-gutter">md</div>
+            <div class="cell-body"># oiltrace.ipynb &middot; cell 01</div>
+          </div>
+          <div class="cell">
+            <div class="cell-gutter"><span class="marker">In [1]:</span></div>
+            <div class="cell-body code"><span class="tok-kw">from</span> oiltrace <span class="tok-kw">import</span> SpillTracer
+
+trace = SpillTracer(
+    imagery=<span class="tok-str">"sentinel-2 &middot; sar"</span>,
+    drift=[<span class="tok-str">"wind"</span>, <span class="tok-str">"current"</span>, <span class="tok-str">"tide"</span>],
+    stack=[<span class="tok-str">"python"</span>, <span class="tok-str">"pytorch"</span>, <span class="tok-str">"cuda"</span>],
+    building=<span class="tok-str">"spill origin tracer"</span>,
+)
+trace.<span class="tok-fn">backtrace</span>()<span class="caret" aria-hidden="true"></span></div>
+          </div>
+        <div class="cell out">
+          <div class="cell-gutter">Out[1]:</div>
+          <div class="cell-body">
+            <div><span class="tok-comment"># source localization &middot; oiltrace v2</span></div>
+            <svg class="mini-chart" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <pattern id="ga" width="30" height="15" patternUnits="userSpaceOnUse">
+                  <path d="M30 0 L0 0 0 15" fill="none" stroke="currentColor" stroke-width="0.3" opacity="0.25"/>
+                </pattern>
+              </defs>
+              <rect width="300" height="60" fill="url(#ga)"/>
+              <polyline fill="none" stroke="var(--muted)" stroke-width="1"
+                points="0,10 40,14 80,20 120,28 160,36 200,44 240,50 280,54 300,55" opacity="0.6"/>
+              <polyline fill="none" stroke="var(--accent)" stroke-width="1.4"
+                points="0,55 40,42 80,32 120,26 160,20 200,16 240,13 280,11 300,10"/>
+              <circle cx="300" cy="10" r="2.2" fill="var(--accent)"/>
+            </svg>
+            <div style="display:flex; justify-content:space-between; font-size:10.5px; margin-top:4px;">
+              <span>tile 0</span><span>iou &uarr; 0.84</span><span>tile 500</span>
+            </div>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cell-gutter"><span class="marker">In [2]:</span></div>
+          <div class="cell-body code" id="live-cell" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <dl class="coords">
+      <div><dt>current focus</dt><dd>NLP &middot; RAG &middot; document AI</dd></div>
+      <div><dt>internships</dt><dd>02 completed &middot; 01 active</dd></div>
+      <div><dt>open to</dt><dd>Remote &middot; Collab &middot; Research</dd></div>
+      <div><dt>last commit</dt><dd id="last-commit">&mdash;</dd></div>
+    </dl>
+
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag"><b>&sect; 01</b> / about</div>
+      <div>
+        <h2 class="section-title" id="about-title">A short <i>readme</i>.</h2>
+        <p class="section-sub">Where I come from, what I work on, and what I'm optimising for.</p>
+      </div>
+    </div>
+
+    <div class="about-body">
+      <div></div>
+      <div class="about-prose">
+        <p class="lead">
+          I'm a computer engineering student and software intern based in Pune, working at the
+          intersection of <em>applied machine learning</em> and pragmatic backend systems.
+        </p>
+        <p>
+          My work sits between two disciplines. On one side, training and evaluating models &mdash;
+          currently transformer-based NLP: zero-shot document classification with NLI models, and
+          the evaluation harnesses that tell you whether it actually works. Retrieval is the
+          newer ground I am working through. On the other, the unglamorous plumbing that makes them useful: ETL, schema design in
+          PostgreSQL, deployment on Vercel/Supabase.
+        </p>
+        <p>
+          I write C++ when the problem calls for it &mdash; graph algorithms, competitive programming,
+          anything where the constant factor matters. Python is where I <em>think</em>; C++ is
+          where I <em>measure</em>.
+        </p>
+      </div>
+
+      <!-- Confusion matrix figure -->
+      <figure class="about-figure" style="margin:0;">
+        <svg viewBox="0 0 240 200" width="100%" role="img" aria-labelledby="cm-title cm-desc">
+          <title id="cm-title">Confusion matrix, 4-class classifier</title>
+          <desc id="cm-desc">A 4x4 confusion matrix heatmap with diagonal accuracy values 0.85, 0.78, 0.72 and 0.90.</desc>
+          <style>
+            .cm-t { font: 10px 'JetBrains Mono', monospace; fill: var(--muted); }
+            .cm-h { font: 9px 'JetBrains Mono', monospace; fill: var(--muted-2); letter-spacing: 0.05em; }
+          </style>
+          <text class="cm-h" x="120" y="14" text-anchor="middle">predicted &rarr;</text>
+          <text class="cm-h" x="10" y="110" text-anchor="middle" transform="rotate(-90 10 110)">actual &rarr;</text>
+
+          <!-- axis labels -->
+          <text class="cm-t" x="50" y="30" text-anchor="middle">A</text>
+          <text class="cm-t" x="110" y="30" text-anchor="middle">B</text>
+          <text class="cm-t" x="170" y="30" text-anchor="middle">C</text>
+          <text class="cm-t" x="230" y="30" text-anchor="middle">D</text>
+          <text class="cm-t" x="26" y="64" text-anchor="middle">A</text>
+          <text class="cm-t" x="26" y="104" text-anchor="middle">B</text>
+          <text class="cm-t" x="26" y="144" text-anchor="middle">C</text>
+          <text class="cm-t" x="26" y="184" text-anchor="middle">D</text>
+
+          <!-- 4x4 grid -->
+          <g transform="translate(40,40)">
+            <!-- row 1 -->
+            <rect x="0"   y="0"  width="40" height="40" fill="var(--accent)" opacity="0.85"/>
+            <rect x="40"  y="0"  width="40" height="40" fill="var(--accent)" opacity="0.1"/>
+            <rect x="80"  y="0"  width="40" height="40" fill="var(--accent)" opacity="0.05"/>
+            <rect x="120" y="0"  width="40" height="40" fill="var(--accent)" opacity="0.12"/>
+            <!-- row 2 -->
+            <rect x="0"   y="40" width="40" height="40" fill="var(--accent)" opacity="0.08"/>
+            <rect x="40"  y="40" width="40" height="40" fill="var(--accent)" opacity="0.78"/>
+            <rect x="80"  y="40" width="40" height="40" fill="var(--accent)" opacity="0.15"/>
+            <rect x="120" y="40" width="40" height="40" fill="var(--accent)" opacity="0.03"/>
+            <!-- row 3 -->
+            <rect x="0"   y="80" width="40" height="40" fill="var(--accent)" opacity="0.05"/>
+            <rect x="40"  y="80" width="40" height="40" fill="var(--accent)" opacity="0.18"/>
+            <rect x="80"  y="80" width="40" height="40" fill="var(--accent)" opacity="0.72"/>
+            <rect x="120" y="80" width="40" height="40" fill="var(--accent)" opacity="0.09"/>
+            <!-- row 4 -->
+            <rect x="0"   y="120" width="40" height="40" fill="var(--accent)" opacity="0.02"/>
+            <rect x="40"  y="120" width="40" height="40" fill="var(--accent)" opacity="0.06"/>
+            <rect x="80"  y="120" width="40" height="40" fill="var(--accent)" opacity="0.14"/>
+            <rect x="120" y="120" width="40" height="40" fill="var(--accent)" opacity="0.9"/>
+            <!-- grid lines -->
+            <g stroke="var(--bg)" stroke-width="1" fill="none">
+              <line x1="40" y1="0" x2="40" y2="160"/>
+              <line x1="80" y1="0" x2="80" y2="160"/>
+              <line x1="120" y1="0" x2="120" y2="160"/>
+              <line x1="0" y1="40" x2="160" y2="40"/>
+              <line x1="0" y1="80" x2="160" y2="80"/>
+              <line x1="0" y1="120" x2="160" y2="120"/>
+            </g>
+            <!-- numbers -->
+            <g style="font: 10px 'JetBrains Mono', monospace; fill: var(--bg); text-anchor: middle;">
+              <text x="20" y="25">0.85</text>
+              <text x="60" y="65">0.78</text>
+              <text x="100" y="105">0.72</text>
+              <text x="140" y="145">0.90</text>
+            </g>
+          </g>
+        </svg>
+        <figcaption class="figure-cap">
+          <b>fig. 01</b> &mdash; confusion matrix, 4-class classifier &middot; val_acc = 0.81
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="cli-strip">
+  <div class="wrap cli-strip-inner">
+    <span><span class="prompt">$</span> <span class="cmd">cat ~/portfolio/skills.yaml</span></span>
+    <span class="sep">|</span>
+    <span class="out">31 tools &middot; 4 tiers &middot; sorted by comfort</span>
+    <span class="sep">|</span>
+    <span><span class="prompt">$</span> <span class="cmd">tier=1 grep .</span></span>
+    <span class="out">python, c++, numpy, postgres, git, linux</span>
+  </div>
+</div>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag"><b>&sect; 02</b> / stack</div>
+      <div>
+        <h2 class="section-title" id="skills-title">Working <i>toolkit</i>.</h2>
+        <p class="section-sub">Ordered by comfort and time-under-the-hood, not by hype. Row 1 is where I ship daily.</p>
+      </div>
+    </div>
+
+    <div class="skills-row">
+      <div class="skills-row-label"><span class="num">01</span> &middot; daily driver</div>
+      <div class="skills-cloud">
+        <span class="chip t1">Python <span class="lvl">// primary</span></span>
+        <span class="chip t1">C / C++ <span class="lvl">// perf</span></span>
+        <span class="chip t1">NumPy</span>
+        <span class="chip t1">PostgreSQL</span>
+        <span class="chip t1">Git</span>
+        <span class="chip t1">Linux shell</span>
+      </div>
+    </div>
+
+    <div class="skills-row">
+      <div class="skills-row-label"><span class="num">02</span> &middot; comfortable</div>
+      <div class="skills-cloud">
+        <span class="chip t2">NLP &middot; spaCy &middot; Transformers</span>
+        <span class="chip t2">PyTorch</span>
+        <span class="chip t2">TensorFlow / Keras</span>
+        <span class="chip t2">scikit-learn</span>
+        <span class="chip t2">Matplotlib</span>
+        <span class="chip t2">Pandas</span>
+        <span class="chip t2">JavaScript &middot; ES2022</span>
+        <span class="chip t2">React</span>
+        <span class="chip t2">Tailwind</span>
+        <span class="chip t2">Supabase</span>
+      </div>
+    </div>
+
+    <div class="skills-row">
+      <div class="skills-row-label"><span class="num">03</span> &middot; exploring</div>
+      <div class="skills-cloud">
+        <span class="chip t3">RAG &middot; embeddings &middot; vector search</span>
+        <span class="chip t3">Local LLMs &middot; Ollama &middot; Qwen 2.5</span>
+        <span class="chip t3">Gemini API</span>
+        <span class="chip t3">CUDA basics</span>
+        <span class="chip t3">Docker</span>
+        <span class="chip t3">FastAPI</span>
+        <span class="chip t3">Vercel edge</span>
+        <span class="chip t3">DuckDB</span>
+        <span class="chip t3">Rust</span>
+      </div>
+    </div>
+
+    <div class="skills-row">
+      <div class="skills-row-label"><span class="num">04</span> &middot; foundations</div>
+      <div class="skills-cloud">
+        <span class="chip t3">Data structures &amp; algorithms</span>
+        <span class="chip t3">Graph algorithms</span>
+        <span class="chip t3">Linear algebra</span>
+        <span class="chip t3">Probability &amp; statistics</span>
+        <span class="chip t3">Competitive programming</span>
+        <span class="chip t3">System design (intro)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cli-strip">
+  <div class="wrap cli-strip-inner">
+    <span><span class="prompt">$</span> <span class="cmd">git log --oneline --since="2024-01" ./career</span></span>
+    <span class="sep">|</span>
+    <span class="out">3 commits &middot; head @ cubeage</span>
+    <span class="sep">|</span>
+    <span><span class="prompt">$</span> <span class="cmd">whoami</span></span>
+    <span class="out">ml_intern &middot; nlp &middot; rag systems</span>
+  </div>
+</div>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag"><b>&sect; 03</b> / experience</div>
+      <div>
+        <h2 class="section-title" id="experience-title">Where I've <i>shipped</i>.</h2>
+        <p class="section-sub">Three internships to date, one active. Compact log &mdash; reverse chronological.</p>
+      </div>
+    </div>
+
+    <div class="xp-table">
+      <article class="xp-row">
+        <div class="xp-date">JUN 2026 &mdash;<br/>PRESENT</div>
+        <div>
+          <h3 class="xp-role">ML Intern</h3>
+          <div class="xp-company">CUBEAGE TECHNOLOGIES PVT. LTD.</div>
+          <p class="xp-desc">
+            Building <em>NLP and RAG systems</em>. Currently developing a document analyzer
+            and classifier on <em>bart-large-mnli</em>, using zero-shot inference to label
+            document types without task-specific training data.
+          </p>
+        </div>
+        <div class="xp-tags">
+          <span>python</span>
+          <span>nlp &middot; rag</span>
+          <span>bart-large-mnli</span>
+          <span>transformers</span>
+        </div>
+        <div class="xp-arrow" aria-hidden="true">&rarr;</div>
+      </article>
+
+      <article class="xp-row">
+        <div class="xp-date">JAN 2026 &mdash;<br/>FEB 2026</div>
+        <div>
+          <h3 class="xp-role">Software Intern, AI/ML</h3>
+          <div class="xp-company">TANTRATA DIGITAL SOLUTIONS PVT. LTD.</div>
+          <p class="xp-desc">
+            Contributed to specialised software cycles focused on data-driven logic inside
+            AI/ML workflows. Built feature-extraction pipelines, model evaluation harnesses,
+            and internal tooling in Python.
+          </p>
+        </div>
+        <div class="xp-tags">
+          <span>python</span>
+          <span>numpy &middot; pandas</span>
+          <span>model eval</span>
+        </div>
+        <div class="xp-arrow" aria-hidden="true">&rarr;</div>
+      </article>
+
+      <article class="xp-row">
+        <div class="xp-date">JUN 2025 &mdash;<br/>JUL 2025</div>
+        <div>
+          <h3 class="xp-role">Data Intern</h3>
+          <div class="xp-company">GREENFINCH DIGITAL BUSINESS SOLUTIONS PVT. LTD.</div>
+          <p class="xp-desc">
+            Worked on digital-transformation projects &mdash; data cleaning, business-process
+            modelling, and prototype dashboards. Focused summer program.
+          </p>
+        </div>
+        <div class="xp-tags">
+          <span>sql</span>
+          <span>dashboards</span>
+          <span>data modelling</span>
+        </div>
+        <div class="xp-arrow" aria-hidden="true">&rarr;</div>
+      </article>
+    </div>
+
+    <!-- RAG pipeline figure -->
+    <figure class="about-figure" style="margin:40px 0 0; max-width:720px;">
+      <svg viewBox="0 0 660 110" width="100%" role="img" aria-labelledby="rag-title rag-desc">
+        <title id="rag-title">RAG pipeline</title>
+        <desc id="rag-desc">A left-to-right pipeline: a query is matched against a document index by a retriever, candidates are reranked, and the LLM answers grounded in the retrieved context.</desc>
+        <style>
+          .rag-name { font: 10px 'JetBrains Mono', monospace; fill: var(--ink-strong); text-anchor: middle; }
+          .rag-sub  { font: 8.5px 'JetBrains Mono', monospace; fill: var(--muted); text-anchor: middle; }
+        </style>
+        <text x="10" y="14" style="font:9px 'JetBrains Mono',monospace; fill:var(--muted); letter-spacing:0.05em">rag.pipeline &middot; current nlp work</text>
+
+        <!-- stage boxes -->
+        <g fill="none" stroke="var(--rule-strong)" stroke-width="0.9">
+          <rect x="10"  y="34" width="96" height="40"/>
+          <rect x="146" y="34" width="96" height="40"/>
+          <rect x="282" y="34" width="96" height="40"/>
+          <rect x="418" y="34" width="96" height="40"/>
+          <rect x="554" y="34" width="96" height="40"/>
+        </g>
+        <g class="rag-name">
+          <text x="58"  y="52">query</text>
+          <text x="194" y="52">retriever</text>
+          <text x="330" y="52">reranker</text>
+          <text x="466" y="52">LLM</text>
+          <text x="602" y="52">answer</text>
+        </g>
+        <g class="rag-sub">
+          <text x="58"  y="66">user question</text>
+          <text x="194" y="66">vector search</text>
+          <text x="330" y="66">score &amp; prune</text>
+          <text x="466" y="66">grounded prompt</text>
+          <text x="602" y="66">with citations</text>
+        </g>
+
+        <!-- dashed arrows -->
+        <g stroke="var(--rule-strong)" stroke-width="0.8" fill="none">
+          <line x1="110" y1="54" x2="138" y2="54" stroke-dasharray="3 3"/>
+          <line x1="246" y1="54" x2="274" y2="54" stroke-dasharray="3 3"/>
+          <line x1="382" y1="54" x2="410" y2="54" stroke-dasharray="3 3"/>
+          <line x1="518" y1="54" x2="546" y2="54" stroke-dasharray="3 3"/>
+        </g>
+        <g stroke="var(--accent)" stroke-width="0.9" fill="none">
+          <path d="M135 50 L141 54 L135 58"/>
+          <path d="M271 50 L277 54 L271 58"/>
+          <path d="M407 50 L413 54 L407 58"/>
+          <path d="M543 50 L549 54 L543 58"/>
+        </g>
+      </svg>
+      <figcaption class="figure-cap">
+        <b>fig. 02</b> &mdash; retrieval-augmented generation &middot; the shape of the pipeline behind the document work
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="cli-strip">
+  <div class="wrap cli-strip-inner">
+    <span><span class="prompt">$</span> <span class="cmd">ls ~/projects</span></span>
+    <span class="sep">|</span>
+    <span class="out">oiltrace/&nbsp; docusense/&nbsp; wellnesspluss/&nbsp; blood-bank/&nbsp; doc-classifier/</span>
+    <span class="sep">|</span>
+    <span><span class="prompt">$</span> <span class="cmd">wc -l **/*.py</span></span>
+    <span class="out">~ 8.4k loc python</span>
+  </div>
+</div>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag"><b>&sect; 04</b> / selected work</div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:24px; flex-wrap:wrap;">
+        <div>
+          <h2 class="section-title" id="projects-title">Selected <i>works</i>.</h2>
+          <p class="section-sub">A short set of projects that show how I think &mdash; across ML, systems, and web.</p>
+        </div>
+        <div class="proj-filter" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn on" data-filter="all" role="tab" aria-selected="true">all &middot; 05</button>
+          <button class="filter-btn" data-filter="ml" role="tab" aria-selected="false">ml / nlp</button>
+          <button class="filter-btn" data-filter="sys" role="tab" aria-selected="false">systems</button>
+          <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">web</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-grid">
+
+      <!-- 01 OilTrace (wide feature) -->
+      <article class="proj wide" data-tags="ml sys">
+        <div class="proj-head">
+          <span class="proj-idx">01 &middot; sat imagery &middot; SIH</span>
+          <span class="proj-status">in development</span>
+        </div>
+        <div class="proj-figure">
+          <!-- SAR tile with detected spill, dashed backtrace to a predicted source, drift inputs -->
+          <svg viewBox="0 0 680 100" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram: an oil spill detected on a SAR ocean tile, with a dashed backtrace arc running from the spill to a predicted source point, driven by wind, current, tide and sea-surface-temperature inputs">
+            <defs>
+              <pattern id="sea" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="var(--bg)"/>
+                <path d="M12 0 L0 0 0 12" fill="none" stroke="var(--rule-strong)" stroke-width="0.25" opacity="0.55"/>
+              </pattern>
+            </defs>
+
+            <!-- ocean tile -->
+            <rect x="16" y="12" width="300" height="80" fill="url(#sea)" stroke="var(--rule-strong)" stroke-width="0.6"/>
+            <text x="16" y="8" style="font:9px 'JetBrains Mono',monospace; fill:var(--muted); letter-spacing:0.05em">sentinel-1 &middot; sar tile</text>
+
+            <!-- wind field across the top of the tile -->
+            <g stroke="var(--muted)" stroke-width="0.5" opacity="0.65">
+              <line x1="110" y1="24" x2="128" y2="24"/><line x1="125" y1="22" x2="128" y2="24"/><line x1="125" y1="26" x2="128" y2="24"/>
+              <line x1="160" y1="24" x2="178" y2="24"/><line x1="175" y1="22" x2="178" y2="24"/><line x1="175" y1="26" x2="178" y2="24"/>
+              <line x1="210" y1="24" x2="228" y2="24"/><line x1="225" y1="22" x2="228" y2="24"/><line x1="225" y1="26" x2="228" y2="24"/>
+            </g>
+
+            <!-- detected spill -->
+            <path d="M262,50 C272,46 282,52 280,62 C284,70 274,76 266,72 C258,76 252,66 258,60 C254,54 258,50 262,50 Z"
+                  fill="var(--accent)" opacity="0.85"/>
+            <path d="M262,50 C272,46 282,52 280,62 C284,70 274,76 266,72 C258,76 252,66 258,60 C254,54 258,50 262,50 Z"
+                  fill="none" stroke="var(--accent)" stroke-width="0.6" opacity="0.6"/>
+            <text x="268" y="86" text-anchor="middle" style="font:9px 'JetBrains Mono',monospace; fill:var(--accent)">spill mask</text>
+
+            <!-- backtrace to predicted source -->
+            <path d="M258 60 Q164 40 74 56" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <path d="M84 51 L72 57 L84 62 Z" fill="var(--accent)"/>
+            <circle cx="60" cy="58" r="3.5" fill="none" stroke="var(--accent)" stroke-width="1"/>
+            <circle cx="60" cy="58" r="1.6" fill="var(--accent)"/>
+            <text x="60" y="76" text-anchor="middle" style="font:9px 'JetBrains Mono',monospace; fill:var(--accent)">src?</text>
+            <text x="166" y="36" text-anchor="middle" style="font:9px 'JetBrains Mono',monospace; fill:var(--muted)">backtrace</text>
+
+            <!-- divider -->
+            <line x1="344" y1="14" x2="344" y2="90" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 3"/>
+
+            <!-- drift inputs -->
+            <text x="366" y="22" style="font:9px 'JetBrains Mono',monospace; fill:var(--muted); letter-spacing:0.05em">drift model &middot; inputs</text>
+            <g style="font:9.5px 'JetBrains Mono',monospace; fill:var(--ink-strong)">
+              <g stroke="var(--accent)" stroke-width="0.7" fill="none">
+                <line x1="366" y1="36" x2="378" y2="36"/><line x1="375" y1="34" x2="378" y2="36"/><line x1="375" y1="38" x2="378" y2="36"/>
+                <line x1="366" y1="50" x2="378" y2="50"/><line x1="375" y1="48" x2="378" y2="50"/><line x1="375" y1="52" x2="378" y2="50"/>
+                <line x1="366" y1="64" x2="378" y2="64"/><line x1="375" y1="62" x2="378" y2="64"/><line x1="375" y1="66" x2="378" y2="64"/>
+                <line x1="366" y1="78" x2="378" y2="78"/><line x1="375" y1="76" x2="378" y2="78"/><line x1="375" y1="80" x2="378" y2="78"/>
+              </g>
+              <text x="386" y="39">wind</text>
+              <text x="386" y="53">current</text>
+              <text x="386" y="67">tide</text>
+              <text x="386" y="81">sea-surface temp</text>
+            </g>
+
+            <!-- arrow into the output -->
+            <g stroke="var(--rule-strong)" stroke-width="0.8" fill="none">
+              <line x1="500" y1="52" x2="536" y2="52" stroke-dasharray="3 3"/>
+              <path d="M533 48 L539 52 L533 56" stroke="var(--accent)"/>
+            </g>
+
+            <!-- source estimate -->
+            <rect x="552" y="26" width="112" height="52" fill="none" stroke="var(--rule)" stroke-width="0.8"/>
+            <text x="664" y="8" text-anchor="end" style="font:9px 'JetBrains Mono',monospace; fill:var(--muted); letter-spacing:0.05em">origin.json</text>
+            <g style="font:9.5px 'JetBrains Mono',monospace; fill:var(--muted)">
+              <text x="560" y="42"><tspan fill="var(--accent)">"lat"</tspan>, <tspan fill="var(--accent)">"lon"</tspan></text>
+              <text x="560" y="55"><tspan fill="var(--accent)">"t_release"</tspan></text>
+              <text x="560" y="68"><tspan fill="var(--accent)">"confidence"</tspan></text>
+            </g>
+          </svg>
+        </div>
+        <h3 class="proj-title">OilTrace &mdash; Spill Origin Tracer</h3>
+        <p class="proj-desc">
+          You feed it a satellite image and it tells you where an oil spill is and where it
+          probably came from. Analyses satellite imagery to detect oil spills, then backtraces
+          the drift to the actual source using particle physics and environmental factors:
+          wind speed, sea-surface temperature, water flow, tide and current.
+        </p>
+        <div class="proj-foot">
+          <div class="proj-stack">
+            <span><b>PyTorch</b></span>
+            <span><b>CUDA</b></span>
+          </div>
+          <a class="proj-link" href="https://github.com/prasadanand412/oiltrace" target="_blank" rel="noopener">github &#8599;</a>
+        </div>
+      </article>
+
+      <!-- 02 DocuSense (narrow) -->
+      <article class="proj narrow" data-tags="ml">
+        <div class="proj-head">
+          <span class="proj-idx">02 &middot; nlp &middot; document AI</span>
+          <span class="proj-badges">
+            <span class="proj-status hack">hackathon</span>
+            <span class="proj-status live">shipped</span>
+          </span>
+        </div>
+        <div class="proj-figure">
+          <!-- compact 2-stage flow for the narrow slot: document page -> local LLM -> structured JSON -->
+          <svg viewBox="0 0 350 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram: a rental agreement document is read by a local LLM and returned as structured JSON carrying tenant, term and risk keys">
+            <text x="8" y="11" style="font:10px 'JetBrains Mono',monospace; fill:var(--muted); letter-spacing:0.05em">agreement.pdf</text>
+
+            <!-- document page -->
+            <g fill="none" stroke="var(--rule-strong)" stroke-width="0.9">
+              <rect x="8" y="18" width="90" height="76"/>
+            </g>
+            <g stroke="var(--muted)" stroke-width="1.1" opacity="0.5">
+              <line x1="18" y1="30" x2="86" y2="30"/>
+              <line x1="18" y1="40" x2="78" y2="40"/>
+              <line x1="18" y1="50" x2="88" y2="50"/>
+            </g>
+            <g stroke="var(--accent)" stroke-width="1.4">
+              <line x1="18" y1="62" x2="68" y2="62"/>
+              <line x1="18" y1="72" x2="80" y2="72"/>
+            </g>
+            <g stroke="var(--muted)" stroke-width="1.1" opacity="0.5">
+              <line x1="18" y1="84" x2="84" y2="84"/>
+            </g>
+
+            <!-- arrow -->
+            <g stroke="var(--rule-strong)" stroke-width="0.9" fill="none">
+              <line x1="106" y1="56" x2="138" y2="56" stroke-dasharray="4 3"/>
+              <path d="M138 51 L146 56 L138 61" stroke="var(--accent)"/>
+            </g>
+
+            <!-- structured output -->
+            <g fill="none" stroke="var(--rule)" stroke-width="0.9">
+              <rect x="154" y="18" width="188" height="76"/>
+            </g>
+            <g style="font:10px 'JetBrains Mono',monospace; fill:var(--muted)">
+              <text x="162" y="32">&#123;</text>
+              <text x="170" y="46"><tspan fill="var(--accent)">"tenant"</tspan>: "...",</text>
+              <text x="170" y="60"><tspan fill="var(--accent)">"term"</tspan>: "11m",</text>
+              <text x="170" y="74"><tspan fill="var(--accent)">"risks"</tspan>: [2]</text>
+              <text x="162" y="88">&#125;</text>
+            </g>
+            <text x="8" y="108" style="font:10px 'JetBrains Mono',monospace; fill:var(--muted)">qwen 2.5 &middot; gemini fallback</text>
+          </svg>
+        </div>
+        <h3 class="proj-title">DocuSense &mdash; Document Extractor</h3>
+        <p class="proj-desc">
+          Reads a long document and pulls out the important terms, clauses and risks for
+          you &mdash; no reading required. A document analyzer that reads any long-form
+          document &mdash; land registration, rental agreements, resumes &mdash; and returns the
+          important terms, clauses and risks as structured data. For resumes it produces an
+          ATS-style score. Runs on <em>local LLMs</em>
+          (Qwen 2.5 7B via Ollama) with the Google Gemini API as a fallback.
+        </p>
+        <div class="proj-foot">
+          <div class="proj-stack">
+            <span><b>Python</b></span>
+            <span><b>Qwen 2.5</b></span>
+            <span><b>Gemini</b></span>
+            <span><b>Ollama</b></span>
+          </div>
+          <a class="proj-link" href="https://github.com/prasadanand412/DocuSense-document-extractor" target="_blank" rel="noopener">github &#8599;</a>
+        </div>
+      </article>
+
+      <!-- 03 WellnessPlus (half) -->
+      <article class="proj" data-tags="web ml">
+        <div class="proj-head">
+          <span class="proj-idx">03 &middot; full-stack + health signals</span>
+          <span class="proj-status live">live</span>
+        </div>
+        <div class="proj-figure">
+          <!-- steps bar + HR baseline + symptom -> prediction -->
+          <svg viewBox="0 0 300 100" width="100%" height="100%" preserveAspectRatio="none" role="img" aria-label="Chart: daily step-count bars overlaid with a heart-rate trace, trending toward a symptom-based prediction">
+            <defs>
+              <pattern id="pg2" width="30" height="20" patternUnits="userSpaceOnUse">
+                <path d="M30 0 L0 0 0 20" fill="none" stroke="currentColor" stroke-width="0.3" opacity="0.18"/>
+              </pattern>
+            </defs>
+            <rect width="300" height="100" fill="url(#pg2)"/>
+            <!-- steps bars -->
+            <g fill="var(--accent)" opacity="0.85">
+              <rect x="14"  y="60" width="10" height="30"/>
+              <rect x="30"  y="48" width="10" height="42"/>
+              <rect x="46"  y="52" width="10" height="38"/>
+              <rect x="62"  y="38" width="10" height="52"/>
+              <rect x="78"  y="30" width="10" height="60"/>
+              <rect x="94"  y="56" width="10" height="34"/>
+              <rect x="110" y="42" width="10" height="48"/>
+            </g>
+            <!-- HR trace overlay -->
+            <polyline fill="none" stroke="var(--muted)" stroke-width="1" opacity="0.9"
+              points="140,60 160,60 165,25 170,80 175,60 200,60 220,60 225,30 230,75 235,60 260,60 280,60"/>
+            <text x="8" y="14" style="font:9px 'JetBrains Mono',monospace; fill:var(--muted)">steps</text>
+            <text x="140" y="14" style="font:9px 'JetBrains Mono',monospace; fill:var(--muted)">HR &middot; bpm</text>
+            <text x="280" y="96" text-anchor="end" style="font:9px 'JetBrains Mono',monospace; fill:var(--accent)">predict &rarr;</text>
+          </svg>
+        </div>
+        <h3 class="proj-title">WellnessPlus Health Tracker</h3>
+        <p class="proj-desc">
+          Tracks health via day-to-day signals like steps and vitals, surfaces insights
+          over time, and analyses reported symptoms to predict likely conditions.
+          React front-end with Supabase for auth and row-level-secure persistence.
+        </p>
+        <div class="proj-foot">
+          <div class="proj-stack">
+            <span><b>React</b></span>
+            <span><b>Supabase</b></span>
+            <span><b>Tailwind</b></span>
+          </div>
+          <span class="proj-links">
+            <a class="proj-link" href="https://wellnesspluss.vercel.app/" target="_blank" rel="noopener">live &#8599;</a>
+            <a class="proj-link" href="https://github.com/prasadanand412/wellnesspluss" target="_blank" rel="noopener">github &#8599;</a>
+          </span>
+        </div>
+      </article>
+
+      <!-- 04 Blood Bank Management (half) -->
+      <article class="proj" data-tags="sys web">
+        <div class="proj-head">
+          <span class="proj-idx">04 &middot; data systems</span>
+          <span class="proj-status">shipped</span>
+        </div>
+        <div class="proj-figure">
+          <!-- ER diagram-ish -->
+          <svg viewBox="0 0 300 100" width="100%" height="100%" role="img" aria-label="Entity-relationship diagram connecting donors, requests, inventory and hospitals tables">
+            <g fill="none" stroke="var(--rule-strong)" stroke-width="0.8">
+              <rect x="20" y="30" width="60" height="40"/>
+              <rect x="120" y="10" width="60" height="30"/>
+              <rect x="120" y="60" width="60" height="30"/>
+              <rect x="220" y="30" width="60" height="40"/>
+              <line x1="80" y1="45" x2="120" y2="25"/>
+              <line x1="80" y1="55" x2="120" y2="75"/>
+              <line x1="180" y1="25" x2="220" y2="45"/>
+              <line x1="180" y1="75" x2="220" y2="55"/>
+            </g>
+            <g style="font:8px 'JetBrains Mono',monospace; fill:var(--muted); text-anchor:middle">
+              <text x="50" y="54">donors</text>
+              <text x="150" y="28">requests</text>
+              <text x="150" y="78">inventory</text>
+              <text x="250" y="54">hospitals</text>
+            </g>
+            <g fill="var(--accent)">
+              <circle cx="80" cy="45" r="1.5"/><circle cx="80" cy="55" r="1.5"/>
+              <circle cx="120" cy="25" r="1.5"/><circle cx="120" cy="75" r="1.5"/>
+              <circle cx="180" cy="25" r="1.5"/><circle cx="180" cy="75" r="1.5"/>
+              <circle cx="220" cy="45" r="1.5"/><circle cx="220" cy="55" r="1.5"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="proj-title">Blood Bank Management</h3>
+        <p class="proj-desc">
+          Python + SQL system for donor registration, inventory tracking, and request routing
+          across hospital records. Focus on schema correctness, transactional integrity, and
+          a clean admin surface.
+        </p>
+        <div class="proj-foot">
+          <div class="proj-stack">
+            <span><b>Python</b></span>
+            <span><b>SQL</b></span>
+          </div>
+          <a class="proj-link" href="https://github.com/prasadanand412/blood-bank-management-system" target="_blank" rel="noopener">github &#8599;</a>
+        </div>
+      </article>
+
+      <!-- 05 Document Analyzer / zero-shot classifier (full-width feature) -->
+      <article class="proj full" data-tags="ml">
+        <div class="proj-head">
+          <span class="proj-idx">05 &middot; nlp &middot; zero-shot classification</span>
+          <span class="proj-status">in development</span>
+        </div>
+        <div class="proj-figure">
+          <!-- Zero-shot NLI pipeline: document as premise, labels as hypotheses, entailment ranking -->
+          <svg viewBox="0 0 1000 140" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram: a document is treated as an NLI premise while each candidate label is expanded into a natural-language hypothesis; bart-large-mnli scores each pair with its entailment head and the highest-entailment label is returned as the document type, with no fine-tuning">
+
+            <!-- 1. document / premise -->
+            <text x="20" y="14" style="font:8px 'JetBrains Mono',monospace; fill:var(--muted); letter-spacing:0.05em">document.pdf</text>
+            <rect x="20" y="24" width="120" height="92" fill="none" stroke="var(--rule-strong)" stroke-width="0.8"/>
+            <g stroke="var(--muted-2)" stroke-width="1" opacity="0.6">
+              <line x1="32" y1="40" x2="126" y2="40"/>
+              <line x1="32" y1="52" x2="112" y2="52"/>
+              <line x1="32" y1="88" x2="120" y2="88"/>
+              <line x1="32" y1="100" x2="104" y2="100"/>
+            </g>
+            <g stroke="var(--accent)" stroke-width="1.2">
+              <line x1="32" y1="66" x2="98" y2="66"/>
+              <line x1="32" y1="76" x2="116" y2="76"/>
+            </g>
+            <text x="80" y="134" text-anchor="middle" style="font:8px 'JetBrains Mono',monospace; fill:var(--accent)">premise</text>
+
+            <!-- arrow -->
+            <g stroke="var(--rule-strong)" stroke-width="0.8" fill="none">
+              <line x1="152" y1="70" x2="192" y2="70" stroke-dasharray="3 3"/>
+              <path d="M189 66 L195 70 L189 74" stroke="var(--accent)"/>
+            </g>
+
+            <!-- 2. candidate labels -> hypothesis template -->
+            <text x="210" y="14" style="font:8px 'JetBrains Mono',monospace; fill:var(--muted); letter-spacing:0.05em">candidate_labels</text>
+            <g style="font:8.5px 'JetBrains Mono',monospace; fill:var(--ink-strong)">
+              <rect x="210" y="22" width="112" height="15" fill="none" stroke="var(--rule-strong)" stroke-width="0.6"/>
+              <text x="216" y="33">contract</text>
+              <rect x="210" y="41" width="112" height="15" fill="none" stroke="var(--rule-strong)" stroke-width="0.6"/>
+              <text x="216" y="52">notice</text>
+              <rect x="210" y="60" width="112" height="15" fill="none" stroke="var(--rule-strong)" stroke-width="0.6"/>
+              <text x="216" y="71">invoice</text>
+              <rect x="210" y="79" width="112" height="15" fill="none" stroke="var(--rule-strong)" stroke-width="0.6"/>
+              <text x="216" y="90">identity record</text>
+              <rect x="210" y="98" width="112" height="15" fill="none" stroke="var(--rule-strong)" stroke-width="0.6"/>
+              <text x="216" y="109">rental agreement</text>
+            </g>
+            <path d="M330 34 Q340 34 340 60 L340 76 Q340 102 330 102" fill="none" stroke="var(--rule-strong)" stroke-width="0.8"/>
+            <path d="M340 64 L352 68 L340 72" fill="var(--accent)"/>
+            <text x="360" y="44" style="font:8px 'JetBrains Mono',monospace; fill:var(--muted); letter-spacing:0.05em">hypothesis</text>
+            <g style="font:8.5px 'JetBrains Mono',monospace; fill:var(--accent)">
+              <text x="360" y="64">"This document</text>
+              <text x="360" y="78">is a {label}."</text>
+            </g>
+            <text x="290" y="134" text-anchor="middle" style="font:8px 'JetBrains Mono',monospace; fill:var(--muted)">one pair per label</text>
+
+            <!-- arrow -->
+            <g stroke="var(--rule-strong)" stroke-width="0.8" fill="none">
+              <line x1="486" y1="70" x2="526" y2="70" stroke-dasharray="3 3"/>
+              <path d="M523 66 L529 70 L523 74" stroke="var(--accent)"/>
+            </g>
+
+            <!-- 3. NLI model -->
+            <rect x="540" y="26" width="196" height="88" fill="none" stroke="var(--accent-soft)" stroke-width="0.9"/>
+            <text x="638" y="46" text-anchor="middle" style="font:9.5px 'JetBrains Mono',monospace; fill:var(--ink-strong)">bart-large-mnli</text>
+            <line x1="556" y1="56" x2="720" y2="56" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="2 3"/>
+            <g style="font:8.5px 'JetBrains Mono',monospace;">
+              <rect x="556" y="64" width="164" height="14" fill="var(--accent)" opacity="0.9"/>
+              <text x="562" y="74" fill="var(--bg)">entailment</text>
+              <text x="562" y="92" fill="var(--muted)">neutral</text>
+              <text x="562" y="106" fill="var(--muted)">contradiction</text>
+            </g>
+            <text x="638" y="134" text-anchor="middle" style="font:8px 'JetBrains Mono',monospace; fill:var(--muted)">no task-specific training</text>
+
+            <!-- arrow -->
+            <g stroke="var(--rule-strong)" stroke-width="0.8" fill="none">
+              <line x1="748" y1="70" x2="788" y2="70" stroke-dasharray="3 3"/>
+              <path d="M785 66 L791 70 L785 74" stroke="var(--accent)"/>
+            </g>
+
+            <!-- 4. classified output -->
+            <text x="980" y="14" text-anchor="end" style="font:8px 'JetBrains Mono',monospace; fill:var(--muted); letter-spacing:0.05em">classified.json</text>
+            <rect x="802" y="24" width="178" height="92" fill="none" stroke="var(--rule)" stroke-width="0.8"/>
+            <g style="font:9px 'JetBrains Mono',monospace; fill:var(--muted)">
+              <text x="810" y="42">&#123;</text>
+              <text x="818" y="60"><tspan fill="var(--accent)">"doc_type"</tspan>: "contract",</text>
+              <text x="818" y="78"><tspan fill="var(--accent)">"runner_up"</tspan>: "notice",</text>
+              <text x="818" y="96"><tspan fill="var(--accent)">"fine_tuned"</tspan>: false</text>
+              <text x="810" y="112">&#125;</text>
+            </g>
+            <text x="891" y="134" text-anchor="middle" style="font:8px 'JetBrains Mono',monospace; fill:var(--accent)">argmax entailment</text>
+          </svg>
+        </div>
+        <h3 class="proj-title">Document Analyzer &mdash; Zero-Shot Classifier</h3>
+        <p class="proj-desc">
+          Current work at <em>Cubeage Technologies</em>. Labels long-form documents by type &mdash;
+          contracts, notices, invoices, identity records &mdash; by turning each candidate label into a
+          natural-language hypothesis and scoring it against the document with
+          <em>bart-large-mnli</em>'s entailment head. Because the classification is zero-shot,
+          supporting a new document type means editing the label set rather than collecting
+          examples and retraining.
+        </p>
+        <div class="proj-foot">
+          <div class="proj-stack">
+            <span><b>Python</b></span>
+            <span><b>bart-large-mnli</b></span>
+            <span><b>Transformers</b></span>
+            <span><b>PyTorch</b></span>
+          </div>
+          <span>internal &middot; cubeage</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="cli-strip">
+  <div class="wrap cli-strip-inner">
+    <span><span class="prompt">$</span> <span class="cmd">ping prasadanand412@gmail.com</span></span>
+    <span class="sep">|</span>
+    <span class="out">reply within 48h &middot; IST</span>
+    <span class="sep">|</span>
+    <span><span class="prompt">$</span> <span class="cmd">open --linkedin</span></span>
+    <span class="out">/in/prasad-anand</span>
+  </div>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag"><b>&sect; 05</b> / contact</div>
+      <div>
+        <h2 class="section-title" id="contact-title">Open a <i>connection</i>.</h2>
+        <p class="section-sub">Available for remote collaborations and internships. I read every message.</p>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-gutter" aria-hidden="true"></div>
+      <div class="contact-info">
+        <dl>
+          <dt>// resume</dt>
+          <dd><a href="/prasad-anand-resume.pdf" download>prasad-anand-resume.pdf <span aria-hidden="true">&darr;</span></a></dd>
+          <dt>// email</dt>
+          <dd><a href="mailto:prasadanand412@gmail.com">prasadanand412@gmail.com</a></dd>
+          <dt>// linkedin</dt>
+          <dd><a href="https://www.linkedin.com/in/prasad-anand/" target="_blank" rel="noopener">/in/prasad-anand</a></dd>
+          <dt>// github</dt>
+          <dd><a href="https://github.com/prasadanand412" target="_blank" rel="noopener">/prasadanand412</a></dd>
+          <dt>// leetcode</dt>
+          <dd><a href="https://leetcode.com/u/Prasad_Anand/" target="_blank" rel="noopener">/u/Prasad_Anand</a></dd>
+          <dt>// codeforces</dt>
+          <dd><a href="https://codeforces.com/profile/AArray" target="_blank" rel="noopener">/AArray</a></dd>
+          <dt>// location</dt>
+          <dd>Pune, Maharashtra &middot; IN &middot; IST</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand"><span class="dot" style="width:8px;height:8px;background:var(--accent);display:inline-block;" aria-hidden="true"></span> prasad_anand</div>
+    <div>&copy; 2026 &middot; built by hand with html &amp; care</div>
+    <div class="foot-links">
+      <a href="#work">&uarr; top</a>
+      <a href="/prasad-anand-resume.pdf" target="_blank" rel="noopener">resume</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/app.js"></script>
+
 </body>
 </html>

@@ -36,6 +36,3 @@ lerna-debug.log*
 
 # opencode
 opencode.json
-
-# generated drop-in export (contains a large video)
-to-be-integrated/
