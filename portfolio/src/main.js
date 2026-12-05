@@ -13,7 +13,7 @@ initSphere()
 /* ---- section progress rail ------------------------------------------------- */
 const spFill = document.getElementById('sp-fill')
 const spName = document.getElementById('sp-name')
-const spSections = ['about', 'beliefs', 'work', 'process', 'pune', 'experience', 'skills', 'now', 'contact']
+const spSections = ['about', 'beliefs', 'work', 'process', 'pune', 'experience', 'skills', 'now', 'activity', 'contact']
   .map((id) => document.getElementById(id)).filter(Boolean)
 function sectionProgress() {
   const y = window.scrollY + window.innerHeight * 0.4
@@ -104,7 +104,7 @@ if (themeBtn) themeBtn.addEventListener('click', () => theme(root.dataset.theme 
 
 /* ---- nav + progress ------------------------------------------------------ */
 const navLinks = document.querySelectorAll('.nav a')
-const sections = ['top', 'beliefs', 'work', 'process', 'pune', 'experience', 'skills', 'now', 'contact']
+const sections = ['top', 'beliefs', 'work', 'process', 'pune', 'experience', 'skills', 'now', 'activity', 'contact']
   .map((id) => document.getElementById(id)).filter(Boolean)
 const progress = document.getElementById('progress')
 
@@ -292,3 +292,137 @@ function loadCommit() {
 }
 loadCommit(); setInterval(loadCommit, 5 * 60 * 1000)
 
+
+/* ---- public GitHub activity ---------------------------------------------- */
+const contributionChart = document.getElementById('contribution-chart')
+const contributionSummary = document.getElementById('contributions-summary')
+const contributionYear = document.getElementById('contribution-year')
+const contributionDetail = document.getElementById('contribution-detail')
+const recentCommits = document.getElementById('recent-commits')
+let contributionObserver
+
+function renderContributions(data, period) {
+  if (!Array.isArray(data.contributions) || !data.contributions.length) throw new Error('No contribution data')
+  const days = data.contributions.filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day.date) && Number.isFinite(day.count))
+  if (!days.length) throw new Error('No contribution data')
+  contributionObserver?.disconnect()
+  contributionChart.classList.remove('is-animating', 'awaiting-animation')
+  contributionChart.replaceChildren()
+  const firstDay = new Date(`${days[0].date}T00:00:00Z`).getUTCDay()
+  for (let i = 0; i < firstDay; i++) {
+    const blank = document.createElement('span')
+    blank.className = 'contribution-blank'
+    blank.setAttribute('aria-hidden', 'true')
+    contributionChart.append(blank)
+  }
+  days.forEach((day) => {
+    const cell = document.createElement('button')
+    cell.type = 'button'
+    cell.tabIndex = -1
+    cell.className = 'contribution-day'
+    const angle = Math.random() * Math.PI * 2
+    const distance = 18 + Math.random() * 30
+    cell.style.setProperty('--entry-x', `${Math.cos(angle) * distance}px`)
+    cell.style.setProperty('--entry-y', `${Math.sin(angle) * distance}px`)
+    cell.style.setProperty('--entry-delay', `${Math.random() * 450}ms`)
+    cell.dataset.level = String(Math.max(0, Math.min(4, Number(day.level) || 0)))
+    const date = new Date(`${day.date}T00:00:00Z`).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    const description = `${date}: ${day.count} contribution${day.count === 1 ? '' : 's'}`
+    cell.setAttribute('aria-label', description)
+    cell.addEventListener('pointerenter', () => { contributionDetail.textContent = description })
+    cell.addEventListener('focus', () => { contributionDetail.textContent = description })
+    cell.addEventListener('pointerleave', () => {
+      if (!contributionChart.contains(document.activeElement)) contributionDetail.textContent = 'Hover or focus a day for details'
+    })
+    cell.addEventListener('blur', (event) => {
+      if (!contributionChart.contains(event.relatedTarget)) contributionDetail.textContent = 'Hover or focus a day for details'
+    })
+    contributionChart.append(cell)
+  })
+  const total = days.reduce((sum, day) => sum + day.count, 0)
+  const label = period === 'last' ? 'the last year' : period
+  contributionSummary.textContent = `${total.toLocaleString()} contributions in ${label} · public profile`
+  contributionChart.setAttribute('aria-label', `Contribution calendar for ${label}. Use arrow keys to move between days.`)
+  contributionChart.querySelector('.contribution-day').tabIndex = 0
+  if (!reduced && 'IntersectionObserver' in window) {
+    contributionChart.classList.add('awaiting-animation')
+    contributionObserver = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return
+      contributionChart.classList.remove('awaiting-animation')
+      contributionChart.classList.add('is-animating')
+      contributionObserver.disconnect()
+    }, { threshold: 0.1 })
+    contributionObserver.observe(contributionChart)
+  }
+}
+
+function renderRecentCommits(data) {
+  if (!Array.isArray(data.items)) throw new Error('Invalid commit data')
+  recentCommits.replaceChildren()
+  const commits = data.items.filter((item) => item.commit?.message && item.html_url && item.repository?.full_name).slice(0, 5)
+  if (!commits.length) {
+    recentCommits.textContent = 'No public commits found.'
+    return
+  }
+  commits.forEach((item) => {
+    let url
+    try { url = new URL(item.html_url) } catch { return }
+    if (url.protocol !== 'https:' || url.hostname !== 'github.com') return
+    const row = document.createElement('a')
+    row.className = 'commit-row'
+    row.href = url.href
+    row.target = '_blank'
+    row.rel = 'noopener'
+    const message = document.createElement('strong')
+    message.textContent = item.commit.message.split('\n')[0]
+    const meta = document.createElement('span')
+    const date = item.commit.committer?.date || item.commit.author?.date
+    meta.textContent = `${item.repository.full_name}${date && !isNaN(new Date(date)) ? ' · ' + new Date(date).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}`
+    const arrow = document.createElement('i')
+    arrow.setAttribute('aria-hidden', 'true')
+    arrow.textContent = '↗'
+    row.append(message, meta, arrow)
+    recentCommits.append(row)
+  })
+}
+
+if (contributionChart && contributionSummary && contributionYear && contributionDetail) {
+  for (let year = new Date().getFullYear(); year >= 2024; year--) {
+    contributionYear.add(new Option(String(year), String(year)))
+  }
+  let pendingRequest
+  function loadContributions() {
+    pendingRequest?.abort()
+    pendingRequest = new AbortController()
+    const period = contributionYear.value
+    contributionSummary.textContent = 'Loading contributions…'
+    contributionDetail.textContent = 'Hover or focus a day for details'
+    contributionChart.replaceChildren()
+    fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=${encodeURIComponent(period)}`, { signal: pendingRequest.signal })
+      .then((response) => { if (!response.ok) throw new Error('Contributions unavailable'); return response.json() })
+      .then((data) => renderContributions(data, period))
+      .catch((error) => {
+        if (error.name !== 'AbortError') contributionSummary.textContent = 'Contribution calendar unavailable. Visit GitHub to see the latest activity.'
+      })
+  }
+  contributionYear.addEventListener('change', loadContributions)
+  contributionChart.addEventListener('keydown', (event) => {
+    const offsets = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 }
+    const offset = offsets[event.key]
+    if (!offset) return
+    const cells = [...contributionChart.querySelectorAll('.contribution-day')]
+    const index = cells.indexOf(document.activeElement)
+    if (index < 0) return
+    event.preventDefault()
+    const next = cells[Math.max(0, Math.min(cells.length - 1, index + offset))]
+    cells[index].tabIndex = -1
+    next.tabIndex = 0
+    next.focus()
+  })
+  loadContributions()
+}
+if (recentCommits) {
+  gh(`/search/commits?q=author:${USER}&sort=committer-date&order=desc&per_page=5`)
+    .then(renderRecentCommits)
+    .catch(() => { recentCommits.textContent = 'Recent commits are unavailable. Visit GitHub to see the latest activity.' })
+}

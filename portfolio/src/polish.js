@@ -20,6 +20,7 @@ export function initIndex() {
     ['05', 'PLACE', '#pune'],
     ['06', 'EXPERIENCE', '#experience'],
     ['07', 'NOW', '#now'],
+    ['08', 'ACTIVITY', '#activity'],
     ['09', 'CONTACT', '#contact'],
   ]
   list.innerHTML = entries.map(([n, label, href]) =>

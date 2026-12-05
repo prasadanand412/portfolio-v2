@@ -132,6 +132,19 @@ export function initSphere() {
   if (!mount) return
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const toolList = document.getElementById('toolkit-list')
+  if (toolList) {
+    toolList.replaceChildren()
+    SKILLS.forEach(([name, projects]) => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'toolkit-list-button'
+      button.textContent = name
+      button.setAttribute('aria-label', `${name}, used in ${projects.length} project${projects.length === 1 ? '' : 's'}`)
+      button.addEventListener('click', () => showConnections(name, projects))
+      toolList.appendChild(button)
+    })
+  }
   mount.innerHTML = ''
   mount.classList.add('constellation--sphere', 'constellation--animated')
 
@@ -149,16 +162,11 @@ export function initSphere() {
     mount.classList.add('sphere-fallback')
     labelLayer.remove()
     canvas.remove()
-    const fallback = document.createElement('div')
-    fallback.className = 'sphere-fallback-list'
-    SKILLS.forEach(([name, projects]) => {
-      const button = document.createElement('button')
-      button.type = 'button'
-      button.textContent = name
-      button.addEventListener('click', () => showConnections(name, projects))
-      fallback.appendChild(button)
-    })
-    mount.appendChild(fallback)
+    mount.hidden = true
+    if (toolList) toolList.classList.add('is-fallback')
+    if (detail) detail.textContent = 'SELECT A TOOL BELOW'
+    const mobileHint = document.querySelector('.toolkit-mobile-hint')
+    if (mobileHint) mobileHint.textContent = 'SELECT A TOOL BELOW'
     return
   }
   renderer.setClearColor(0x000000, 0)
@@ -301,7 +309,7 @@ export function initSphere() {
     b.className = 'sphere-label'
     b.textContent = n.name
     b.dataset.index = String(n.index)
-    b.setAttribute('aria-label', `${n.name}, used in ${n.projects.length} projects`)
+    b.setAttribute('aria-label', `${n.name}, used in ${n.projects.length} project${n.projects.length === 1 ? '' : 's'}`)
     labelLayer.appendChild(b)
     return b
   })

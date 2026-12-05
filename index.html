@@ -69,6 +69,7 @@
       <a href="#work">work</a>
       <a href="#experience">experience</a>
       <a href="#now">now</a>
+      <a href="#activity">activity</a>
       <a href="#contact">contact</a>
     </nav>
     <div class="top-right">
@@ -307,7 +308,8 @@
       <p class="toolkit-summary">Python · PyTorch · NLP · Transformers · CUDA · RAG · Ollama · SQL · React · Supabase · Next.js · TypeScript · FastAPI · Git</p>
       <div class="constellation-wrap reveal-up">
         <div class="constellation" id="constellation" aria-label="Skill constellation"></div>
-        <div class="constellation-foot"><span id="constellation-detail">DRAG TO SPIN · SELECT A TOOL</span></div>
+        <div class="constellation-foot"><span class="toolkit-desktop-hint" id="constellation-detail">DRAG TO SPIN · SELECT A TOOL</span><span class="toolkit-mobile-hint">DRAG THE GLOBE · SELECT A TOOL BELOW</span></div>
+        <div class="toolkit-list" id="toolkit-list" aria-label="Select a tool"></div>
         <dialog class="tool-connections" id="tool-connections" aria-labelledby="tool-connection-title"></dialog>
       </div>
     </div>
@@ -336,6 +338,29 @@
   </section>
 
   <!-- ============ CONTACT ============ -->
+  <section class="section" id="activity" aria-labelledby="activity-title">
+    <div class="wrap">
+      <div class="section-head reveal-left">
+        <span class="num">GITHUB / ACTIVITY</span>
+        <h2 id="activity-title">The work <em>continues</em>.</h2>
+      </div>
+      <div class="activity-overview">
+        <div class="activity-heading"><div><h3>Contributions</h3><p id="contributions-summary" aria-live="polite">Loading the last year…</p></div><a href="https://github.com/prasadanand412" target="_blank" rel="noopener">GitHub profile ↗</a></div>
+        <div class="contribution-controls">
+          <label for="contribution-year">Year</label>
+          <select id="contribution-year"><option value="last">Last year</option></select>
+          <span class="contribution-detail" id="contribution-detail" aria-live="polite">Hover or focus a day for details</span>
+        </div>
+        <div class="contribution-chart" id="contribution-chart" role="group" aria-label="GitHub contribution calendar"></div>
+        <div class="contribution-legend"><span>Less</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>More</span></div>
+      </div>
+      <div class="activity-commits">
+        <div class="activity-heading"><div><h3>Recent commits</h3><p>Latest public commits across repositories</p></div></div>
+        <div id="recent-commits" aria-live="polite"><p class="activity-status">Loading commits…</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="section-head reveal-left">
