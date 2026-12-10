@@ -100,23 +100,33 @@ export function initCaseStudies() {
       <div class="case-meta"><span>${c.meta[0]}</span><span>TECH STACK · ${c.meta[1]}</span></div>
       ${c.video ? `
       <section class="case-video" aria-labelledby="case-video-title">
-        <button class="case-video-cover" type="button" data-video-open aria-haspopup="true" aria-expanded="false" style="background-image:url('${c.videoPoster}')">
-          <span class="case-video-play" aria-hidden="true">▶</span>
-          <span class="case-video-copy">
-            <strong id="case-video-title">Watch the OilTrace demo</strong>
-            <small>Detection → backtracking → AIS ranking → forecast</small>
-          </span>
-          <span class="case-video-meta">02:00 · 1080p</span>
-        </button>
-        <div class="case-video-player" hidden>
-          <video controls playsinline preload="metadata" poster="${c.videoPoster}">
-            <source src="${c.video}" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <div class="case-video-actions">
-            <button class="case-video-close" type="button" data-video-close>CLOSE PLAYER</button>
-            <a href="${c.video}" target="_blank" rel="noopener">OPEN MP4 ↗</a>
+        <div class="case-video-layout">
+          <div class="case-video-stage">
+            <button class="case-video-cover" type="button" data-video-open aria-haspopup="true" aria-expanded="false" style="background-image:url('${c.videoPoster}')">
+              <span class="case-video-play" aria-hidden="true">▶</span>
+              <span class="case-video-copy">
+                <strong id="case-video-title">Watch the OilTrace demo</strong>
+                <small>Detection → backtracking → AIS ranking → forecast</small>
+              </span>
+              <span class="case-video-meta">02:00 · 1080p</span>
+            </button>
+            <div class="case-video-player" aria-hidden="true">
+              <video controls playsinline preload="metadata" poster="${c.videoPoster}">
+                <source src="${c.video}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
           </div>
+          <div class="case-video-hint" aria-hidden="true">
+            <span>DEMO VIDEO</span>
+            <strong>Watch the walkthrough</strong>
+            <p>Detection, backtracking, vessel ranking and forecasting in two minutes.</p>
+            <small>Click play to expand · 02:00 · 1080p</small>
+          </div>
+        </div>
+        <div class="case-video-actions">
+          <button class="case-video-close" type="button" data-video-close>CLOSE PLAYER</button>
+          <a href="${c.video}" target="_blank" rel="noopener">OPEN MP4 ↗</a>
         </div>
       </section>` : ''}
       <div class="case-grid">
@@ -127,23 +137,24 @@ export function initCaseStudies() {
       </div>
       ${c.link ? `<a class="case-link" href="${c.link}" target="_blank" rel="noopener">VIEW SOURCE ↗</a>` : '<div class="case-link muted">INTERNAL · CUBEAGE</div>'}
     `
+    const videoSection = body.querySelector('.case-video')
     const videoOpenButton = body.querySelector('[data-video-open]')
     const videoPlayer = body.querySelector('.case-video-player')
     const video = videoPlayer?.querySelector('video')
     videoOpenButton?.addEventListener('click', () => {
-      if (!videoPlayer || !video) return
-      videoPlayer.hidden = false
+      if (!videoSection || !videoPlayer || !video) return
+      videoSection.classList.add('is-expanded')
+      videoPlayer.setAttribute('aria-hidden', 'false')
       videoOpenButton.setAttribute('aria-expanded', 'true')
-      videoOpenButton.hidden = true
       video.load()
       video.play().catch(() => {})
-      video.focus()
+      window.setTimeout(() => video.focus(), 680)
     })
     body.querySelector('[data-video-close]')?.addEventListener('click', () => {
-      if (!videoPlayer || !video) return
+      if (!videoSection || !videoPlayer || !video) return
       video.pause()
-      videoPlayer.hidden = true
-      videoOpenButton.hidden = false
+      videoSection.classList.remove('is-expanded')
+      videoPlayer.setAttribute('aria-hidden', 'true')
       videoOpenButton.setAttribute('aria-expanded', 'false')
       videoOpenButton.focus()
     })
