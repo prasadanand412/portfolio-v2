@@ -148,12 +148,23 @@ export function initCaseStudies() {
       video.play().catch(() => {})
       window.setTimeout(() => video.focus(), 680)
     })
+    let seekGuardUntil = 0
+    video.addEventListener('seeking', () => {
+      seekGuardUntil = Date.now() + 900
+    })
     video.addEventListener('pause', () => {
-      if (!videoSection.classList.contains('is-expanded')) return
-      videoSection.classList.remove('is-expanded')
-      videoPlayer.setAttribute('aria-hidden', 'true')
-      videoOpenButton.setAttribute('aria-expanded', 'false')
-      videoOpenButton.focus()
+      // Seeking the timeline can fire a brief pause/play pair; only shrink
+      // when playback is still paused shortly afterwards.
+      if (Date.now() < seekGuardUntil) return
+      window.setTimeout(() => {
+        if (!video.paused || !videoSection.classList.contains('is-expanded')) return
+        videoSection.classList.remove('is-expanded')
+        videoPlayer.setAttribute('aria-hidden', 'true')
+        videoOpenButton.setAttribute('aria-expanded', 'false')
+        if (document.activeElement === video || document.activeElement === document.body) {
+          videoOpenButton.focus()
+        }
+      }, 450)
     })
     body.querySelector('[data-video-close]')?.addEventListener('click', () => {
       if (!videoSection || !videoPlayer || !video) return
