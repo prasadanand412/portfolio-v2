@@ -13,6 +13,8 @@ const CASES = {
     broke: 'Phase 1 was inconsistent at the extremes. Slicks below roughly 40 km² went missed; very large ones fragmented into pieces the backtrace couldn\'t reconcile. Same weights, two different failure modes.',
     change: 'Fix scale handling before adding more drift features. The physics was never the bottleneck — the representation was.',
     figure: 'oiltrace',
+    video: '/videos/oiltrace-demo.mp4',
+    videoPoster: '/videos/oiltrace-demo-poster.jpg',
     link: 'https://github.com/prasadanand412/oiltrace',
   },
   docusense: {
@@ -96,6 +98,27 @@ export function initCaseStudies() {
       <h2 class="case-title" id="case-title">${c.title}</h2>
       <p class="case-sub">${c.subtitle}</p>
       <div class="case-meta"><span>${c.meta[0]}</span><span>TECH STACK · ${c.meta[1]}</span></div>
+      ${c.video ? `
+      <section class="case-video" aria-labelledby="case-video-title">
+        <button class="case-video-cover" type="button" data-video-open aria-haspopup="true" aria-expanded="false" style="background-image:url('${c.videoPoster}')">
+          <span class="case-video-play" aria-hidden="true">▶</span>
+          <span class="case-video-copy">
+            <strong id="case-video-title">Watch the OilTrace demo</strong>
+            <small>Detection → backtracking → AIS ranking → forecast</small>
+          </span>
+          <span class="case-video-meta">02:00 · 1080p</span>
+        </button>
+        <div class="case-video-player" hidden>
+          <video controls playsinline preload="metadata" poster="${c.videoPoster}">
+            <source src="${c.video}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="case-video-actions">
+            <button class="case-video-close" type="button" data-video-close>CLOSE PLAYER</button>
+            <a href="${c.video}" target="_blank" rel="noopener">OPEN MP4 ↗</a>
+          </div>
+        </div>
+      </section>` : ''}
       <div class="case-grid">
         <section><h3>THE PROBLEM</h3><p>${c.problem}</p></section>
         <section><h3>WHAT I BUILT</h3><p>${c.build}</p></section>
@@ -104,9 +127,30 @@ export function initCaseStudies() {
       </div>
       ${c.link ? `<a class="case-link" href="${c.link}" target="_blank" rel="noopener">VIEW SOURCE ↗</a>` : '<div class="case-link muted">INTERNAL · CUBEAGE</div>'}
     `
+    const videoOpenButton = body.querySelector('[data-video-open]')
+    const videoPlayer = body.querySelector('.case-video-player')
+    const video = videoPlayer?.querySelector('video')
+    videoOpenButton?.addEventListener('click', () => {
+      if (!videoPlayer || !video) return
+      videoPlayer.hidden = false
+      videoOpenButton.setAttribute('aria-expanded', 'true')
+      videoOpenButton.hidden = true
+      video.load()
+      video.play().catch(() => {})
+      video.focus()
+    })
+    body.querySelector('[data-video-close]')?.addEventListener('click', () => {
+      if (!videoPlayer || !video) return
+      video.pause()
+      videoPlayer.hidden = true
+      videoOpenButton.hidden = false
+      videoOpenButton.setAttribute('aria-expanded', 'false')
+      videoOpenButton.focus()
+    })
     overlay.showModal()
+    overlay.scrollTop = 0
     document.body.classList.add('case-open')
-    body.querySelector('.case-close')?.focus()
+    body.querySelector('.case-close')?.focus({ preventScroll: true })
   }
 
   function close() {
