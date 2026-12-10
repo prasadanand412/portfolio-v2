@@ -146,9 +146,15 @@ export function initCaseStudies() {
       videoSection.classList.add('is-expanded')
       videoPlayer.setAttribute('aria-hidden', 'false')
       videoOpenButton.setAttribute('aria-expanded', 'true')
-      video.load()
       video.play().catch(() => {})
       window.setTimeout(() => video.focus(), 680)
+    })
+    video.addEventListener('pause', () => {
+      if (!videoSection.classList.contains('is-expanded')) return
+      videoSection.classList.remove('is-expanded')
+      videoPlayer.setAttribute('aria-hidden', 'true')
+      videoOpenButton.setAttribute('aria-expanded', 'false')
+      videoOpenButton.focus()
     })
     body.querySelector('[data-video-close]')?.addEventListener('click', () => {
       if (!videoSection || !videoPlayer || !video) return
