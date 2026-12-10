@@ -15,6 +15,8 @@ const CASES = {
     figure: 'oiltrace',
     video: '/videos/oiltrace-demo.mp4',
     videoPoster: '/videos/oiltrace-demo-poster.jpg',
+    videoDuration: '02:00',
+    videoCaption: 'Detection → backtracking → AIS ranking → forecast',
     link: 'https://github.com/prasadanand412/oiltrace',
   },
   docusense: {
@@ -39,6 +41,10 @@ const CASES = {
     broke: 'Auth and row-level security took longer than the prediction code. Every tutorial made it look like a config flag; in practice it was the whole deployment.',
     change: 'Set up auth and permissions first, not last. The model was the easy part.',
     figure: 'wellness',
+    video: '/videos/wellness-demo.mp4',
+    videoPoster: '/videos/wellness-demo-poster.jpg',
+    videoDuration: '01:46',
+    videoCaption: 'Health records → symptom predictor',
     link: 'https://wellnesspluss.vercel.app/',
   },
   bloodbank: {
@@ -51,6 +57,10 @@ const CASES = {
     broke: 'Nothing dramatic. The constraints kept it honest: schema correctness and transactional integrity forced the design to be right.',
     change: 'Nothing much. It\'s the project I\'m most quietly proud of, precisely because there was no room for cleverness.',
     figure: 'bloodbank',
+    video: '/videos/bloodbank-demo.mp4',
+    videoPoster: '/videos/bloodbank-demo-poster.jpg',
+    videoDuration: '01:30',
+    videoCaption: 'Sign-in → donors → inventory → requests',
     link: 'https://github.com/prasadanand412/blood-bank-management-system',
   },
   classifier: {
@@ -64,17 +74,6 @@ const CASES = {
     change: 'Test the label set on real "unknown" documents earlier. A threshold on entailment is a product decision, not a model detail.',
     figure: 'classifier',
     link: null,
-  },
-  medvision: {
-    no: '06',
-    title: 'MedVision AI',
-    subtitle: 'A teaching lab for exploring medical ML cases.',
-    meta: ['IN DEVELOPMENT', 'Next.js · React · TypeScript · FastAPI'],
-    problem: 'Learners need a clear way to inspect medical ML cases and understand the distinction between an input, a model prediction and a reference.',
-    build: 'A case hub and four modules for ECG, dental images, MRI and oral images. The current development cases use synthetic fixtures, with a versioned manifest for case data.',
-    broke: 'Real case assets and model outputs depend on the training handoff. The current cases are synthetic development fixtures.',
-    change: 'Continue integrating the case viewers and verified model handoffs as the project develops.',
-    link: 'https://github.com/prasadanand412/medvision-ai',
   },
 
 }
@@ -92,7 +91,7 @@ export function initCaseStudies() {
     previousFocus = trigger
     body.innerHTML = `
       <div class="case-top">
-        <span class="case-no">CASE ${c.no} / 06</span>
+        <span class="case-no">CASE ${c.no} / 05</span>
         <button class="case-close" type="button" aria-label="Close case study">CLOSE ✕</button>
       </div>
       <h2 class="case-title" id="case-title">${c.title}</h2>
@@ -105,10 +104,10 @@ export function initCaseStudies() {
             <button class="case-video-cover" type="button" data-video-open aria-haspopup="true" aria-expanded="false" style="background-image:url('${c.videoPoster}')">
               <span class="case-video-play" aria-hidden="true">▶</span>
               <span class="case-video-copy">
-                <strong id="case-video-title">Watch the OilTrace demo</strong>
-                <small>Detection → backtracking → AIS ranking → forecast</small>
+                <strong id="case-video-title">Watch the ${c.title} demo</strong>
+                <small>${c.videoCaption}</small>
               </span>
-              <span class="case-video-meta">02:00 · 1080p</span>
+              <span class="case-video-meta">${c.videoDuration} · 1080p</span>
             </button>
             <div class="case-video-player" aria-hidden="true">
               <video controls playsinline preload="metadata" poster="${c.videoPoster}">
@@ -121,7 +120,7 @@ export function initCaseStudies() {
             <span>DEMO VIDEO</span>
             <strong>Watch the walkthrough</strong>
             <p>Detection, backtracking, vessel ranking and forecasting in two minutes.</p>
-            <small>Click play to expand · 02:00 · 1080p</small>
+            <small>Click play to expand · ${c.videoDuration} · 1080p</small>
           </div>
         </div>
         <div class="case-video-actions">

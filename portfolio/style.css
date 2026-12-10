@@ -890,8 +890,6 @@ body.case-open { overflow: hidden; }
 .experience-entry .experience-org { color: var(--ink); font: 11px/1.5 var(--mono); }
 @media (max-width: 640px) { .experience-entry { grid-template-columns: 1fr; gap: 10px; } }
 
-.medvision-visual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: center; }
-.medvision-visual span { display: grid; place-items: center; min-height: 66px; border: 1px solid var(--rule); color: var(--accent); font: 11px var(--mono); letter-spacing: .08em; background: color-mix(in srgb, var(--accent) 5%, var(--bg)); }
 
 .hero-intro { max-width: 580px; margin: 14px auto 0; color: #f5eee4; font-size: 15px; line-height: 1.6; text-shadow: 0 2px 16px rgba(0,0,0,.85); }
 .project-info { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin-top: 18px; font: 10px/1.6 var(--mono); color: var(--soft); }
