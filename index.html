@@ -193,10 +193,25 @@
 
         <figure class="ml-figure reveal-left ml-card" tabindex="0" role="button" aria-haspopup="dialog" data-card="wellness" id="work-wellness">
           <figcaption>03 / WELLNESSPLUS · SIGNALS <span class="ml-hint">View project ↗</span></figcaption>
-          <div class="project-visual wellness-visual" role="img" aria-label="Illustrative health history trend over several days">
-  <div class="visual-heading"><span>HEALTH HISTORY</span><span>ILLUSTRATIVE</span></div>
-  <svg viewBox="0 0 360 110" aria-hidden="true"><defs><pattern id="wellness-pixels" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="currentColor"/></pattern><linearGradient id="wellness-fade" x2="0" y2="1"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="wellness-mask"><rect width="360" height="110" fill="url(#wellness-fade)"/></mask></defs><path d="M5 80 C45 84 54 52 91 64 S145 70 180 45 S225 66 260 40 S318 52 355 20 L355 105 L5 105 Z" fill="url(#wellness-pixels)" mask="url(#wellness-mask)"/><path d="M5 80 C45 84 54 52 91 64 S145 70 180 45 S225 66 260 40 S318 52 355 20" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-  <div class="visual-foot"><span>EARLIER</span><span>RECENT</span></div>
+          <div class="project-visual wellness-visual">
+  <div class="visual-heading"><span>DAILY RINGS</span><span>ILLUSTRATIVE</span></div>
+  <div class="wl-rings-wrap">
+    <svg class="wl-rings" viewBox="0 0 200 200" role="img" aria-label="Three activity rings for sleep, steps and active minutes">
+      <circle class="wl-track" cx="100" cy="100" r="84"/>
+      <circle id="wl-ring-sleep" class="wl-ring" cx="100" cy="100" r="84"/>
+      <circle class="wl-track" cx="100" cy="100" r="66"/>
+      <circle id="wl-ring-steps" class="wl-ring" cx="100" cy="100" r="66"/>
+      <circle class="wl-track" cx="100" cy="100" r="48"/>
+      <circle id="wl-ring-active" class="wl-ring" cx="100" cy="100" r="48"/>
+    </svg>
+    <div class="wl-center"><b id="wl-center-val">7.4h</b><span id="wl-center-label">AVG SLEEP</span></div>
+  </div>
+  <div class="wl-tabs" role="group" aria-label="Metric">
+    <button type="button" data-wl-metric="sleep" class="is-active">SLEEP</button>
+    <button type="button" data-wl-metric="steps">STEPS</button>
+    <button type="button" data-wl-metric="active">ACTIVE</button>
+  </div>
+  <p id="wl-out" class="wl-out" aria-live="polite">Sleep 7.4h of 9h · 82%</p>
 </div>
           <p>WellnessPlus brings health history and symptom-based predictions together in one place.</p>
           <div class="project-info"><span>React · Supabase · Tailwind</span><a class="project-source" href="https://wellnesspluss.vercel.app/" target="_blank" rel="noopener">Visit WellnessPlus ↗</a></div>
@@ -204,11 +219,29 @@
 
         <figure class="ml-figure reveal-right ml-card" tabindex="0" role="button" aria-haspopup="dialog" data-card="bloodbank" id="work-bloodbank">
           <figcaption>04 / BLOOD BANK · FLOW <span class="ml-hint">View project ↗</span></figcaption>
-          <div class="project-visual bank-visual" aria-label="Donor registration, blood stock, and hospital requests">
-  <div><span class="bank-symbol">＋</span><strong>Donors</strong><small>REGISTER</small></div><span class="bank-line" aria-hidden="true"></span>
-  <div><span class="bank-symbol">◉</span><strong>Stock</strong><small>TRACK</small></div><span class="bank-line" aria-hidden="true"></span>
-  <div><span class="bank-symbol">↗</span><strong>Requests</strong><small>FULFIL</small></div>
+          <div class="project-visual bb-route-visual">
+  <svg class="bb-route" viewBox="0 0 360 160" aria-label="Route from donors through the blood bank to the hospital">
+    <path id="bb-path" d="M44 108 L180 64 L316 108" fill="none" stroke="var(--rule)" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <circle class="bb-node" cx="44" cy="108" r="16"/>
+    <text class="bb-node-icon" x="44" y="113" text-anchor="middle">＋</text>
+    <circle class="bb-node" cx="180" cy="64" r="16"/>
+    <text class="bb-node-icon" x="180" y="69" text-anchor="middle">◉</text>
+    <circle id="bb-unit" r="6" cx="180" cy="64" opacity="0"/>
+    <circle class="bb-node" cx="316" cy="108" r="16"/>
+    <text class="bb-node-icon" x="316" y="113" text-anchor="middle">↗</text>
+    <text class="bb-node-label" x="44" y="146" text-anchor="middle">DONORS</text>
+    <text class="bb-node-sub" x="44" y="157" text-anchor="middle">128 REGISTERED</text>
+    <text class="bb-node-label" x="180" y="96" text-anchor="middle">BLOOD BANK</text>
+    <text class="bb-node-sub" id="bb-stock" x="180" y="106" text-anchor="middle">8 UNITS</text>
+    <text class="bb-node-label" x="316" y="146" text-anchor="middle">HOSPITAL</text>
+    <text class="bb-node-sub" id="bb-req" x="316" y="157" text-anchor="middle">0 FULFILLED</text>
+  </svg>
 </div>
+          <div class="bb-actions">
+            <button id="bb-send" type="button">SEND 1 UNIT →</button>
+            <button id="bb-reset" type="button">RESET</button>
+            <output id="bb-out" aria-live="polite">Shelf full — send a unit</output>
+          </div>
           <p>A Python and SQL system for managing donor records, blood inventory and hospital requests.</p>
           <div class="project-info"><span>Python · SQL</span><a class="project-source" href="https://blood-bank-management-system-xi-teal.vercel.app/" target="_blank" rel="noopener">Visit Blood Bank ↗</a></div>
         </figure>
@@ -216,19 +249,38 @@
         <figure class="ml-figure reveal-left ml-card" tabindex="0" role="button" aria-haspopup="dialog" data-card="classifier" id="work-classifier">
           <figcaption>05 / CLASSIFIER · ENTAILMENT <span class="ml-hint">View project ↗</span></figcaption>
           <div class="project-visual classifier-visual" aria-label="A document is compared against candidate document categories">
-  <div class="classifier-document"><span>DOCUMENT</span><i></i><i></i><i></i></div><span class="visual-arrow" aria-hidden="true">→</span>
-  <div class="classifier-labels"><span>INVOICE <b>↗</b></span><span>CONTRACT <b>↗</b></span><span>NOTICE <b>↗</b></span><small>CANDIDATE LABELS</small></div>
+  <div class="classifier-document"><span id="cl-doc-title">INVOICE #1042</span><i></i><i></i><i></i></div><span class="visual-arrow" aria-hidden="true">→</span>
+  <div class="classifier-labels"><span data-score="82">INVOICE <b>82%</b></span><span data-score="31">CONTRACT <b>31%</b></span><span data-score="12">NOTICE <b>12%</b></span><small>CANDIDATE LABELS</small></div>
 </div>
+          <div class="cl-presets" role="group" aria-label="Sample documents">
+            <button type="button" data-cl-preset="invoice" class="is-active">invoice.txt</button>
+            <button type="button" data-cl-preset="contract">contract.txt</button>
+            <button type="button" data-cl-preset="unknown">unknown.txt</button>
+          </div>
+          <p id="cl-out" class="cl-out" aria-live="polite">INVOICE #1042 · INVOICE 82% — classified</p>
           <p>The zero-shot classifier compares a document with candidate categories without training a new model for each category. Unfamiliar documents still need careful handling.</p>
           <div class="project-info"><span>bart-large-mnli · Transformers · PyTorch</span><span class="project-internal">Internal project · Cubeage</span></div>
         </figure>
 
         <figure class="ml-figure reveal-right ml-card" tabindex="0" role="button" aria-haspopup="dialog" data-card="batchmargin" id="work-batchmargin">
           <figcaption>06 / BATCHMARGIN · PREFLIGHT <span class="ml-hint">View project ↗</span></figcaption>
-          <div class="project-visual batchmargin-visual" role="img" aria-label="Illustrative chart of VRAM use rising with batch size, crossing the budget at batch 32">
-  <div class="visual-heading"><span>BATCH SIZE vs VRAM</span><span>ILLUSTRATIVE</span></div>
-  <svg viewBox="0 0 360 118" aria-hidden="true"><line x1="8" y1="96" x2="352" y2="96" stroke="currentColor" stroke-width="1" opacity=".45"/><line x1="8" y1="40" x2="352" y2="40" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".75"/><text x="352" y="32" text-anchor="end" font-size="8" letter-spacing="1.5" fill="currentColor">VRAM BUDGET</text><rect x="36" y="80" width="34" height="16" fill="currentColor"/><rect x="110" y="64" width="34" height="32" fill="currentColor"/><rect x="184" y="42" width="34" height="54" fill="currentColor"/><rect x="258" y="16" width="34" height="80" fill="currentColor" opacity=".35"/><text x="53" y="110" text-anchor="middle" font-size="9" fill="currentColor">4</text><text x="127" y="110" text-anchor="middle" font-size="9" fill="currentColor">8</text><text x="201" y="110" text-anchor="middle" font-size="9" fill="currentColor">16</text><text x="275" y="110" text-anchor="middle" font-size="9" fill="currentColor" opacity=".6">32 · OOM</text></svg>
-  <div class="visual-foot"><span>SMALLER BATCH</span><span>LARGER BATCH</span></div>
+          <div class="project-visual batchmargin-visual">
+  <div class="visual-heading"><span>PREFLIGHT REPORT</span><span>ILLUSTRATIVE</span></div>
+  <div class="bm-slip">
+    <p class="bm-cmd">&gt; batchmargin preflight <span id="bm-cmd-batch">--batch 16</span></p>
+    <div class="bm-row"><span>ALLOCATED</span><b id="bm-alloc">412 MiB</b></div>
+    <div class="bm-row"><span>RESERVED</span><b id="bm-reserved">548 MiB</b><span class="bm-cap">/ 700 MiB budget</span></div>
+    <div class="bm-gauge"><i id="bm-fill"></i><em class="bm-tick"></em></div>
+    <div class="bm-row"><span>THROUGHPUT</span><b id="bm-thr">×1.8</b></div>
+    <div class="bm-row"><span>EPOCH TIME</span><b id="bm-time">~6.9 min</b><span class="bm-cap">10k samples</span></div>
+    <div class="bm-row"><span>GRADIENTS</span><b>all reached ✓</b></div>
+    <div id="bm-stamp" class="bm-stamp">FITS</div>
+  </div>
+  <div class="chart-control">
+    <label for="bm-batch">EXPLORE BATCH SIZE</label>
+    <input id="bm-batch" type="range" min="0" max="6" step="1" value="4" />
+    <output id="bm-out" for="bm-batch" aria-live="polite">Batch 16 · ~78% of budget · FITS</output>
+  </div>
 </div>
           <p>BatchMargin checks PyTorch training before the long run: gradients, optimizer steps, and the largest batch that fits your VRAM budget.</p>
           <div class="project-info"><span>Python · PyTorch · CUDA</span><a class="project-source" href="https://pypi.org/project/batchmargin/" target="_blank" rel="noopener">View BatchMargin on PyPI ↗</a></div>

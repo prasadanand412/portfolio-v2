@@ -224,6 +224,207 @@ if (areaInput) {
   areaInput.addEventListener('input', updateArea)
   updateArea()
 }
+
+/* ---- BatchMargin figure ---------------------------------------------------- */
+const bmInput = document.getElementById('bm-batch')
+const bmOut = document.getElementById('bm-out')
+const bmCmdBatch = document.getElementById('bm-cmd-batch')
+const bmAlloc = document.getElementById('bm-alloc')
+const bmReserved = document.getElementById('bm-reserved')
+const bmFill = document.getElementById('bm-fill')
+const bmThr = document.getElementById('bm-thr')
+const bmTime = document.getElementById('bm-time')
+const bmStamp = document.getElementById('bm-stamp')
+const BM_BATCHES = [1, 2, 4, 8, 16, 32, 64]
+
+function updateBatch() {
+  if (!bmInput || !bmFill) return
+  const batch = BM_BATCHES[Number(bmInput.value)] ?? 16
+  const alloc = Math.round(90 + batch * 20.1)
+  const reserved = Math.round(alloc * 1.33)
+  const pct = Math.round((reserved / 700) * 100)
+  const thr = (batch / (batch + 6)) * 100
+  const over = pct > 100
+  if (bmCmdBatch) bmCmdBatch.textContent = `--batch ${batch}`
+  if (bmAlloc) bmAlloc.textContent = `${alloc} MiB`
+  if (bmReserved) bmReserved.textContent = `${reserved} MiB`
+  bmFill.style.width = `${(Math.min(pct, 150) / 150) * 100}%`
+  bmFill.style.opacity = over ? '0.35' : '1'
+  if (bmThr) bmThr.textContent = `×${(thr / 40).toFixed(1)}`
+  if (bmTime) bmTime.textContent = `~${(12.4 / (thr / 40)).toFixed(1)} min`
+  if (bmStamp) {
+    bmStamp.textContent = over ? 'OOM' : 'FITS'
+    bmStamp.classList.toggle('over', over)
+  }
+  if (bmOut) {
+    bmOut.textContent = `Batch ${batch} · ~${pct}% · ${over ? 'OOM' : 'FITS'}`
+  }
+}
+if (bmInput) {
+  bmInput.addEventListener('input', updateBatch)
+  updateBatch()
+}
+
+/* ---- WellnessPlus figure --------------------------------------------------- */
+const wlOut = document.getElementById('wl-out')
+const wlCenterVal = document.getElementById('wl-center-val')
+const wlCenterLabel = document.getElementById('wl-center-label')
+const wlTabBtns = [...document.querySelectorAll('[data-wl-metric]')]
+const WL_METRICS = {
+  sleep: { ring: 'wl-ring-sleep', pct: 82, val: '7.4h', label: 'SLEEP', out: 'Sleep 7.4h of 9h · 82%' },
+  steps: { ring: 'wl-ring-steps', pct: 64, val: '6,410', label: 'STEPS', out: 'Steps 6,410 of 10,000 · 64%' },
+  active: { ring: 'wl-ring-active', pct: 84, val: '38m', label: 'ACTIVE', out: 'Active 38 of 45 min · 84%' },
+}
+
+function wlSetRing(id, pct, animate) {
+  const el = document.getElementById(id)
+  if (!el) return
+  const c = 2 * Math.PI * Number(el.getAttribute('r'))
+  el.style.strokeDasharray = c.toFixed(1)
+  el.style.strokeDashoffset = animate ? c.toFixed(1) : (c * (1 - pct / 100)).toFixed(1)
+  if (animate) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.style.strokeDashoffset = (c * (1 - pct / 100)).toFixed(1)
+    }))
+  }
+}
+
+function selectWellnessMetric(key) {
+  const m = WL_METRICS[key] ?? WL_METRICS.sleep
+  wlTabBtns.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.wlMetric === key))
+  Object.entries(WL_METRICS).forEach(([name, metric]) => {
+    document.getElementById(metric.ring)?.classList.toggle('dim', name !== key)
+  })
+  if (wlCenterVal) {
+    wlCenterVal.textContent = m.val
+    wlCenterVal.style.fontSize = key === 'steps' ? '20px' : '24px'
+  }
+  if (wlCenterLabel) wlCenterLabel.textContent = m.label
+  if (wlOut) wlOut.textContent = m.out
+}
+
+if (wlTabBtns.length) {
+  Object.values(WL_METRICS).forEach((m) => wlSetRing(m.ring, m.pct, true))
+  wlTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => selectWellnessMetric(btn.dataset.wlMetric))
+  })
+  selectWellnessMetric('sleep')
+}
+
+/* ---- Blood Bank figure ------------------------------------------------------ */
+const bbPath = document.getElementById('bb-path')
+const bbUnit = document.getElementById('bb-unit')
+const bbStockEl = document.getElementById('bb-stock')
+const bbReqEl = document.getElementById('bb-req')
+const bbOut = document.getElementById('bb-out')
+const bbSendBtn = document.getElementById('bb-send')
+const bbResetBtn = document.getElementById('bb-reset')
+const BB_STOCK_MAX = 8
+let bbStockN = BB_STOCK_MAX
+let bbFulfilled = 0
+let bbAnimating = false
+
+function bbRender() {
+  if (bbStockEl) bbStockEl.textContent = `${bbStockN} UNITS`
+  if (bbReqEl) bbReqEl.textContent = `${bbFulfilled} FULFILLED`
+  if (bbOut) {
+    bbOut.textContent =
+      bbFulfilled === 0 && bbStockN === BB_STOCK_MAX
+        ? 'Shelf full — send a unit'
+        : `${bbFulfilled} delivered · ${bbStockN} left${bbStockN === 0 ? ' — shelf empty' : ''}`
+  }
+}
+
+function bbSendUnit() {
+  if (bbAnimating || !bbPath || !bbUnit) return
+  const len = bbPath.getTotalLength()
+  const bankAt = len * 0.5
+  if (bbStockN <= 0) {
+    const pt = bbPath.getPointAtLength(bankAt)
+    bbUnit.setAttribute('cx', pt.x)
+    bbUnit.setAttribute('cy', pt.y)
+    bbUnit.style.opacity = '0.35'
+    if (bbOut) bbOut.textContent = 'No O+ stock — request escalated'
+    window.setTimeout(() => { bbUnit.style.opacity = '0' }, 700)
+    return
+  }
+  bbAnimating = true
+  bbUnit.style.opacity = '1'
+  if (bbOut) bbOut.textContent = 'Unit dispatched — bank → hospital…'
+  const t0 = performance.now()
+  function frame(now) {
+    const t = Math.min(1, (now - t0) / 900)
+    const e = 1 - Math.pow(1 - t, 3)
+    const pt = bbPath.getPointAtLength(bankAt + (len - bankAt) * e)
+    bbUnit.setAttribute('cx', pt.x.toFixed(1))
+    bbUnit.setAttribute('cy', pt.y.toFixed(1))
+    if (t < 1) {
+      requestAnimationFrame(frame)
+    } else {
+      bbUnit.style.opacity = '0'
+      bbStockN--
+      bbFulfilled++
+      bbAnimating = false
+      bbRender()
+    }
+  }
+  requestAnimationFrame(frame)
+}
+
+if (bbSendBtn) bbSendBtn.addEventListener('click', bbSendUnit)
+if (bbResetBtn) {
+  bbResetBtn.addEventListener('click', () => {
+    if (bbAnimating) return
+    bbStockN = BB_STOCK_MAX
+    bbFulfilled = 0
+    if (bbUnit) bbUnit.style.opacity = '0'
+    bbRender()
+  })
+}
+bbRender()
+
+/* ---- Classifier figure ------------------------------------------------------ */
+const clOut = document.getElementById('cl-out')
+const clDocTitle = document.getElementById('cl-doc-title')
+const clRows = [...document.querySelectorAll('.classifier-labels span[data-score]')]
+const clLineEls = [...document.querySelectorAll('.classifier-document i')]
+const clPresetBtns = [...document.querySelectorAll('[data-cl-preset]')]
+const CL_PRESETS = {
+  invoice: { title: 'INVOICE #1042', lines: [100, 70, 45], scores: [82, 31, 12] },
+  contract: { title: 'SERVICE AGREEMENT', lines: [90, 100, 60], scores: [24, 88, 9] },
+  unknown: { title: 'UNTITLED NOTE', lines: [55, 85, 40], scores: [38, 34, 29] },
+}
+const CL_NAMES = ['INVOICE', 'CONTRACT', 'NOTICE']
+
+function updateClassifier(key) {
+  const preset = CL_PRESETS[key] ?? CL_PRESETS.invoice
+  if (clDocTitle) clDocTitle.textContent = preset.title
+  clLineEls.forEach((line, i) => {
+    line.style.width = `${preset.lines[i] ?? 60}%`
+  })
+  let top = 0
+  preset.scores.forEach((score, i) => {
+    if (score > preset.scores[top]) top = i
+    const row = clRows[i]
+    if (!row) return
+    row.dataset.score = String(score)
+    const b = row.querySelector('b')
+    if (b) b.textContent = `${score}%`
+  })
+  clRows.forEach((row, i) => {
+    row.classList.toggle('winner', i === top)
+    row.classList.toggle('dim', i !== top)
+  })
+  clPresetBtns.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.clPreset === key))
+  const topScore = preset.scores[top]
+  if (clOut) {
+    clOut.textContent = `${preset.title} · ${CL_NAMES[top]} ${topScore}% — ${topScore >= 50 ? 'classified' : 'uncertain'}`
+  }
+}
+clPresetBtns.forEach((btn) => {
+  btn.addEventListener('click', () => updateClassifier(btn.dataset.clPreset))
+})
+updateClassifier('invoice')
 if (chart && areaInput && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   chart.addEventListener('pointermove', (event) => {
     const point = chart.createSVGPoint()
