@@ -233,7 +233,9 @@ const bmAlloc = document.getElementById('bm-alloc')
 const bmReserved = document.getElementById('bm-reserved')
 const bmFill = document.getElementById('bm-fill')
 const bmThr = document.getElementById('bm-thr')
+const bmCompute = document.getElementById('bm-compute')
 const bmTime = document.getElementById('bm-time')
+const bmCost = document.getElementById('bm-cost')
 const bmStamp = document.getElementById('bm-stamp')
 const BM_BATCHES = [1, 2, 4, 8, 16, 32, 64]
 
@@ -251,7 +253,10 @@ function updateBatch() {
   bmFill.style.width = `${(Math.min(pct, 150) / 150) * 100}%`
   bmFill.style.opacity = over ? '0.35' : '1'
   if (bmThr) bmThr.textContent = `×${(thr / 40).toFixed(1)}`
-  if (bmTime) bmTime.textContent = `~${(12.4 / (thr / 40)).toFixed(1)} min`
+  if (bmCompute) bmCompute.textContent = `~${(batch * 3.2).toFixed(batch >= 10 ? 0 : 1)} GFLOP`
+  const epochMin = 12.4 / (thr / 40)
+  if (bmTime) bmTime.textContent = `~${epochMin.toFixed(1)} min`
+  if (bmCost) bmCost.textContent = `~$${epochMin.toFixed(2)}`
   if (bmStamp) {
     bmStamp.textContent = over ? 'OOM' : 'FITS'
     bmStamp.classList.toggle('over', over)
