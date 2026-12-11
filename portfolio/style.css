@@ -839,6 +839,8 @@ body.case-open { overflow: hidden; }
 .classifier-labels span:first-child { border-color: var(--accent); color: var(--ink); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .classifier-labels small { color: var(--faint); font: 9px var(--mono); }
 .wellness-visual { padding: 18px; background: color-mix(in srgb, var(--accent) 7%, var(--bg)); color: var(--accent); }
+.batchmargin-visual { padding: 18px; background: color-mix(in srgb, var(--accent) 7%, var(--bg)); color: var(--accent); }
+.batchmargin-visual svg { display: block; width: 100%; height: 118px; margin: 10px 0; }
 .visual-heading, .visual-foot { display: flex; justify-content: space-between; gap: 8px; font: 9px var(--mono); color: var(--soft); }
 .wellness-visual svg { display: block; width: 100%; height: 115px; margin: 10px 0; }
 .bank-visual { display: flex; align-items: center; justify-content: center; gap: 8px; }

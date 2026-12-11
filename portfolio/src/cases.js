@@ -75,6 +75,18 @@ const CASES = {
     figure: 'classifier',
     link: null,
   },
+  batchmargin: {
+    no: '06',
+    title: 'BatchMargin',
+    subtitle: 'Know your batch fits before the overnight run does.',
+    meta: ['2026 · IN DEVELOPMENT', 'Python · PyTorch · CUDA'],
+    problem: 'Training jobs die hours in: out of memory at batch 64, gradients that never reach some parameters, accumulation that quietly changes the effective batch. The bugs are cheap to catch before the run and expensive after.',
+    build: 'A preflight CLI and library for a single NVIDIA GPU. It audits gradients and optimizer updates, searches batch sizes and DataLoader settings within a VRAM budget, and verifies gradient accumulation preserves full-batch gradients — emitting versioned JSON and Markdown reports for CI.',
+    broke: 'Throughput said one thing and memory another: the fastest batch on paper reserved far more VRAM than it allocated. Measuring a single number lied about both.',
+    change: 'Measure allocated and reserved memory, throughput and loader cost together — then gate regressions in CI instead of eyeballing logs.',
+    figure: 'batchmargin',
+    link: 'https://github.com/prasadanand412/batchmargin',
+  },
 
 }
 
@@ -91,7 +103,7 @@ export function initCaseStudies() {
     previousFocus = trigger
     body.innerHTML = `
       <div class="case-top">
-        <span class="case-no">CASE ${c.no} / 05</span>
+        <span class="case-no">CASE ${c.no} / 06</span>
         <button class="case-close" type="button" aria-label="Close case study">CLOSE ✕</button>
       </div>
       <h2 class="case-title" id="case-title">${c.title}</h2>
@@ -149,10 +161,10 @@ export function initCaseStudies() {
       window.setTimeout(() => video.focus(), 680)
     })
     let seekGuardUntil = 0
-    video.addEventListener('seeking', () => {
+    video?.addEventListener('seeking', () => {
       seekGuardUntil = Date.now() + 900
     })
-    video.addEventListener('pause', () => {
+    video?.addEventListener('pause', () => {
       // Seeking the timeline can fire a brief pause/play pair; only shrink
       // when playback is still paused shortly afterwards.
       if (Date.now() < seekGuardUntil) return
