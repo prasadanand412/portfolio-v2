@@ -1,9 +1,13 @@
 /* v30 / main.js — case studies, interactive demos, section progress. */
 
+import { inject } from '@vercel/analytics'
 import { createBlockScene } from './blockscene.js'
 import { initIndex, initBoot } from './polish.js'
 import { initCaseStudies } from './cases.js'
 import { initSphere } from './sphere.js'
+
+// Initialize Vercel Web Analytics
+inject()
 
 initIndex()
 initBoot()
