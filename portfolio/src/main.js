@@ -238,16 +238,18 @@ const bmTime = document.getElementById('bm-time')
 const bmCost = document.getElementById('bm-cost')
 const bmStamp = document.getElementById('bm-stamp')
 const BM_BATCHES = [1, 2, 4, 8, 16, 32, 64]
+const BM_BUDGET_MIB = 700
 
 function updateBatch() {
   if (!bmInput || !bmFill) return
   const batch = BM_BATCHES[Number(bmInput.value)] ?? 16
   const alloc = Math.round(90 + batch * 20.1)
   const reserved = Math.round(alloc * 1.33)
-  const pct = Math.round((reserved / 700) * 100)
+  const pct = Math.round((reserved / BM_BUDGET_MIB) * 100)
   const thr = (batch / (batch + 6)) * 100
-  const over = pct > 100
-  if (bmCmdBatch) bmCmdBatch.textContent = `--batch ${batch}`
+  const over = reserved > BM_BUDGET_MIB
+  const status = over ? 'OVER CAP' : 'FITS'
+  if (bmCmdBatch) bmCmdBatch.textContent = `--batch-sizes ${batch}`
   if (bmAlloc) bmAlloc.textContent = `${alloc} MiB`
   if (bmReserved) bmReserved.textContent = `${reserved} MiB`
   bmFill.style.width = `${(Math.min(pct, 150) / 150) * 100}%`
@@ -258,11 +260,11 @@ function updateBatch() {
   if (bmTime) bmTime.textContent = `~${epochMin.toFixed(1)} min`
   if (bmCost) bmCost.textContent = `~$${epochMin.toFixed(2)}`
   if (bmStamp) {
-    bmStamp.textContent = over ? 'OOM' : 'FITS'
+    bmStamp.textContent = status
     bmStamp.classList.toggle('over', over)
   }
   if (bmOut) {
-    bmOut.textContent = `Batch ${batch} · ~${pct}% · ${over ? 'OOM' : 'FITS'}`
+    bmOut.textContent = `Batch ${batch} · ~${pct}% of budget · ${status}`
   }
 }
 if (bmInput) {
