@@ -14,14 +14,14 @@
 import * as THREE from 'three'
 
 const SKILLS = [
-  ['Python', ['oiltrace', 'docusense', 'wellness', 'bloodbank', 'classifier']],
+  ['Python', ['oiltrace', 'docusense', 'wellness', 'bloodbank', 'classifier', 'batchmargin']],
   ['Git', ['oiltrace', 'docusense', 'wellness', 'bloodbank', 'classifier']],
-  ['PyTorch', ['oiltrace', 'classifier']],
+  ['PyTorch', ['oiltrace', 'classifier', 'batchmargin']],
   ['NLP', ['docusense', 'classifier']],
   ['Transformers', ['docusense', 'classifier']],
   ['Linux', ['oiltrace', 'docusense']],
   ['C / C++', ['oiltrace']],
-  ['CUDA', ['oiltrace']],
+  ['CUDA', ['oiltrace', 'batchmargin']],
   ['RAG', ['docusense']],
   ['Ollama', ['docusense']],
   ['PostgreSQL', ['bloodbank']],
@@ -33,17 +33,17 @@ const SKILLS = [
 
 const NAMES = {
   oiltrace: 'OilTrace', docusense: 'DocuSense', wellness: 'WellnessPlus',
-  bloodbank: 'Blood Bank', classifier: 'Zero-shot Classifier',
+  bloodbank: 'Blood Bank', classifier: 'Zero-shot Classifier', batchmargin: 'BatchMargin',
 }
 
 // Entries are limited to uses described in the portfolio. Other associations
 // retain the existing project links and identify where details are missing.
 const USES = {
-  Python: { oiltrace: 'Project language for the SAR and drift workflow.', docusense: 'Builds the document extraction pipeline.', bloodbank: 'Implements the donor, inventory and request system.' },
-  PyTorch: { oiltrace: 'Builds the spill segmentation model.', classifier: 'Supports the model inference workflow.' },
+  Python: { oiltrace: 'Project language for the SAR and drift workflow.', docusense: 'Builds the document extraction pipeline.', bloodbank: 'Implements the donor, inventory and request system.', batchmargin: 'Implements the preflight library, CLI, and CI reports.' },
+  PyTorch: { oiltrace: 'Builds the spill segmentation model.', classifier: 'Supports the model inference workflow.', batchmargin: 'Audits gradients and model buffers when comparing training settings, including selective checkpointing.' },
   NLP: { docusense: 'Extracts structured information from documents.', classifier: 'Compares document text with candidate labels.' },
   Transformers: { classifier: 'Runs the BART natural-language inference model.' },
-  CUDA: { oiltrace: 'Accelerates the model workflow on a GPU.' },
+  CUDA: { oiltrace: 'Accelerates the model workflow on a GPU.', batchmargin: 'Measures training throughput and peak reserved VRAM on a single NVIDIA GPU.' },
   Ollama: { docusense: 'Runs the local Qwen model.' },
   SQL: { bloodbank: 'Manages donor, inventory and request records.' },
   React: { wellness: 'Builds the health tracking interface.' },
